@@ -10,4 +10,4 @@ mettre les 4 chemins dans t_data (allouees)
 mettre les couleurs du sol et du plafond dans map (tableau de int alloue de taille 3)
 -> verifier que les nombres sont bien situes entre 255 et 0
 
-c
+il faudrait que le parsing mettre les murs dans le bon sens genre | ou _

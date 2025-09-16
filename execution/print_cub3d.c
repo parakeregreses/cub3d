@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:29:36 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/15 12:17:23 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/16 14:13:37 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,7 @@ void	print_cub3d()
 	}
 	img = mlx_new_image(id, WINDOWX, WINDOWY);
 	mlx_image_to_window(id, img, 0, 0);
-	// info = createwindowimage();
-	// extremum = define_enlargement_and_shift(pos, max);
+	
 	// drawy(info, pos, max, extremum);
 	// drawx(info, pos, max, extremum);
 	draw_wall(img);

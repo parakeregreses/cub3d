@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/09/15 12:17:38 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/16 14:16:50 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,11 +57,13 @@ typedef struct	s_game
 
 typedef struct s_list2d
 {
-	double			x;
-	double			y;
+	int	x;
+	int	y;
 }					t_2d;
 
 void	print_cub3d();
 void	draw_wall(mlx_image_t *img);
+void	ft_hook(void *param);
+void	draw_wall_x(int x, int height, int clr, mlx_image_t	*img);
 
 #endif
