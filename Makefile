@@ -1,6 +1,11 @@
 SRCS = 	execution/main.c\
 		execution/print_cub3d.c\
-		execution/draw_wall.c\
+		execution/draw_x.c\
+		execution/perceived_height.c\
+		execution/color_pixel.c\
+		execution/wall_distance.c\
+		execution/map_to_coord.c\
+		execution/calcul_img.c\
 
 OBJS = $(SRCS:.c=.o)
 

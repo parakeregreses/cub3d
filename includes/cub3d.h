@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/09/16 14:16:50 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/22 11:22:43 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include <fcntl.h>
 # include <sys/time.h>
 # include <stdlib.h>
+# include <math.h>
 # include "libft.h"
 
 // ============================ ASSETS ===============================
@@ -32,8 +33,11 @@
 
 # define WINDOWX 3000
 # define WINDOWY 1700
+# define VERTICAL 1
+# define HORIZONTAL 0
 
 # define wall_height WINDOWX/2
+# define screen_distance 3000
 
 // ====== STRUCTURES ====== //
 
@@ -57,13 +61,25 @@ typedef struct	s_game
 
 typedef struct s_list2d
 {
-	int	x;
-	int	y;
+	double	x;
+	double	y;
 }					t_2d;
 
+/*DISPLAY*/
 void	print_cub3d();
-void	draw_wall(mlx_image_t *img);
 void	ft_hook(void *param);
-void	draw_wall_x(int x, int height, int clr, mlx_image_t	*img);
+
+/*IMAGE*/
+void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
+
+/*CALCULUS*/
+void	draw_x(int x, int height, int clr, mlx_image_t	*img);
+double	perceived_height(double wall_distance);
+t_2d	map_to_coord(int x, int y);
+double	wall_distance(t_2d player, t_2d wall);
+double		*fill_tab(double *h, int xscreen, t_2d wall, t_2d player, int direction);
+
+void	draw_wall(mlx_image_t *img);
+double	*test(t_2d player);
 
 #endif

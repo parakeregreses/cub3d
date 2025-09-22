@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:29:36 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/16 14:13:37 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/22 09:46:48 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	print_cub3d()
 	
 	// drawy(info, pos, max, extremum);
 	// drawx(info, pos, max, extremum);
-	draw_wall(img);
+	// draw_wall(img);
 	mlx_loop_hook(id, ft_hook, id);
 	mlx_loop(id);
 	mlx_terminate(id);
