@@ -6,46 +6,60 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 10:50:52 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/22 16:19:37 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/23 14:48:09 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-// on cree un tableau qui repertorie toutes les hauteurs en fonction de xscreen
-// h[xscreen] = hauteur percue du mur en xscreen
+// on cree un tableau double qui repertorie toutes les hauteurs en fonction de xscreen, et les angles successifs pour lesquels on calcul xscreen
+// h[0][xscreen] = angle pour lequel xscreen
+// h[1][xscreen] = hauteur percue du mur en xscreen
 // h = malloc(sizeof(int *) * WINDOWX);
 
-double	*test(t_2d player)
+double	**test(t_2d player, int wall_ortho_distance)
 {
-	double	*h;
+	double	**h;
 	t_2d wall;
 
 	wall.x = 1;
 	wall.y = 4;
-	h = malloc(sizeof(double *) * WINDOWX);
-	h = fill_tab(h, 0, player, wall, VERTICAL);
+	h = malloc(sizeof(double **) * 2);
+	h[0] = malloc(sizeof(double *) * WINDOWX);
+	h[1] = malloc(sizeof(double *) * WINDOWX);
+	h = fill_tab(h, 0, player, wall, VERTICAL, wall_ortho_distance);
 	return (h);
 }
 
 // voici une fonction qui doit continuer a remplir le tableau pour un mur situe dans la map
-double	*fill_tab(double *h, int xscreen, t_2d wall, t_2d player, int direction)
+// tangle = tangente de l'ange alpha
+double	**fill_tab(double **h, int xscreen, t_2d wall, t_2d player, int direction, int wall_ortho_distance)
 {
 	int		i;
 	double	wally0;
+	double	tangle;
 
 	i = 0;
 	player = map_to_coord(player.x, player.y);
 	wall = map_to_coord(wall.x, wall.y);
 	wally0 = wall.y;
 	// while (i < wall_height)
-	while (wall.y > wally0 - wall_height)
+	printf("wall.y = %f\n", wall.y);
+	while (wall.y > wally0 - wall_height && i < 50)
 	{
-		h[xscreen + i] = perceived_height(wall_distance(player, wall));
+		printf("wall.y = %f\n", wall.y);
+		if (xscreen + i - 1 < 0)
+			tangle = 0.1;
+		else
+			tangle = tan(h[0][xscreen + i - 1]);
+		h[0][xscreen + i] = atan(screen_distance * tangle / (tangle - screen_distance));
+		h[1][xscreen + i] = perceived_height(wall_distance(player, wall));
 		if (direction == HORIZONTAL)
 			wall.x = wall.x + 1;
 		if (direction == VERTICAL)
-			wall.y = wall.y - 1;
+			wall.y = wall.y - (tangle - tan(h[0][xscreen + i])) * wall_ortho_distance;
+		printf("i = %d, wall.y = %f, variation = %f\n", i, wall.y, (tangle - tan(h[0][xscreen + i])) * wall_ortho_distance);
+		printf("tangle = %f, tan2 = %f, walldist = %d\n", tangle, tan(h[0][xscreen + i]), wall_ortho_distance);
 		i++;
 	}
 	return (h);

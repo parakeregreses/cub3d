@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/22 16:19:49 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/23 14:45:45 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int	main(void)
 	void		*id;
 	mlx_image_t	*img;
 	t_2d	player;
-	double		*h;
+	double		**h;
 
 	map = malloc(sizeof(char *) * 6);
 	map[0] = ft_strdup("1111111111");
@@ -54,16 +54,16 @@ int	main(void)
 	}
 	img = mlx_new_image(id, WINDOWX, WINDOWY);
 	mlx_image_to_window(id, img, 0, 0);
-	h = test(player);
-	int i = 0;
-	while (i < WINDOWX/2)
-	{
-		printf("attention la team, i = %d, h[i] = %f\n", i, h[i]);
-		draw_x(i, h[i], 0xffffc0fe, img);
-		i++;
-	}
-	mlx_loop_hook(id, ft_hook, id);
-	mlx_loop(id);
-	mlx_terminate(id);
+	h = test(player, wall_height/2);
+	// int i = 0;
+	// while (i < WINDOWX/2)
+	// {
+	// 	printf("attention la team, i = %d, h[i] = %f\n", i, h[1][i]);
+	// 	draw_x(i, h[1][i], 0xffffc0fe, img);
+	// 	i++;
+	// }
+	// mlx_loop_hook(id, ft_hook, id);
+	// mlx_loop(id);
+	// mlx_terminate(id);
 	free_tab((void **) map);
 }
