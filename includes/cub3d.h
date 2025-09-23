@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/09/23 14:36:19 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/23 17:34:12 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,8 @@
 # define HORIZONTAL 0
 
 # define wall_height WINDOWX/2
-# define screen_distance 3000
+# define screen_distance 1000
+# define M_PI	3.14159265358979323846
 
 // ====== STRUCTURES ====== //
 
