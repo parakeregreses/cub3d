@@ -6,6 +6,7 @@ SRCS = 	execution/main.c\
 		execution/wall_distance.c\
 		execution/map_to_coord.c\
 		execution/calcul_img.c\
+		execution/ft_rad.c\
 
 OBJS = $(SRCS:.c=.o)
 

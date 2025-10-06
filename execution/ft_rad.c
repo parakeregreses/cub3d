@@ -1,20 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   map_checker.c                                      :+:      :+:    :+:   */
+/*   ft_rad.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: liulm <liulm@student.42.fr>                +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/09 15:56:22 by liulm             #+#    #+#             */
-/*   Updated: 2025/09/09 16:06:35 by liulm            ###   ########.fr       */
+/*   Created: 2025/10/06 11:53:36 by jlaine-b          #+#    #+#             */
+/*   Updated: 2025/10/06 11:54:03 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d.h"
+#include "cub3d.h"
 
-int	are_borders_valid(char **map)
+// converts angle from degree to radian
+double	ft_rad(double angle)
 {
-	int	i;
-
-	i = 0;
+	return(angle * M_PI / 180);
 }
