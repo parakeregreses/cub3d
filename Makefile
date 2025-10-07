@@ -7,6 +7,9 @@ SRCS = 	execution/main.c\
 		execution/map_to_coord.c\
 		execution/calcul_img.c\
 		execution/ft_rad.c\
+		execution/coord_to_map.c\
+		execution/calcul.c\
+		execution/ray_casting.c\
 
 OBJS = $(SRCS:.c=.o)
 

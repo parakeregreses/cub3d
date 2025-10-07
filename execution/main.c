@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/23 17:30:53 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/07 16:27:29 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,13 +39,13 @@ int	main(void)
 	map = malloc(sizeof(char *) * 6);
 	map[0] = ft_strdup("1111111111");
 	map[1] = ft_strdup("1000000001");
-	map[2] = ft_strdup("1000111111");
-	map[3] = ft_strdup("1N00000001");
+	map[2] = ft_strdup("1111111111");
+	map[3] = ft_strdup("1N10000001");
 	map[4] = ft_strdup("1111111111");
 	map[5] = NULL;
 
-	player.x = 2;
-	player.y = 4;
+	player.x = 1;
+	player.y = 3;
 	id = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
 	if (id == NULL)
 	{
@@ -54,11 +54,13 @@ int	main(void)
 	}
 	img = mlx_new_image(id, WINDOWX, WINDOWY);
 	mlx_image_to_window(id, img, 0, 0);
-	h = test(player, wall_height/2);
+	// h = test(player, wall_height/2);
+	player = map_to_coord(2, 4, 0);
+	h = calcul(player, map, 11 * wall_height, 6 * wall_height);
 	int i = 0;
 	while (i < WINDOWX)
 	{
-		printf("attention la team, i = %d, h[i] = %f\n", i, h[1][i]);
+		// printf("attention la team, i = %d, h[i] = %f\n", i, h[1][i]);
 		draw_x(i, h[1][i], 0xffff009d, img);
 		i++;
 	}
