@@ -8,11 +8,15 @@ SRCS = 	execution/main.c\
 		execution/calcul_img.c\
 		execution/ft_rad.c\
 
-OBJS = $(SRCS:.c=.o)
+SRCDIR = execution
+OBJDIR = obj
+INC_DIR = includes
+
+OBJS = $(SRCS:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 
 INCLUDE = includes
 
-NAME = cub3d
+NAME = cub3D
 
 LIBRARY = libft/libft.a\
 MLX42/libmlx42.a\
@@ -31,8 +35,9 @@ all : $(NAME)
 
 bonus : $(NAME)
 
-.c.o:
-	$(CC) $(FLAGS) -c $< -o $(<:.c=.o)
+$(OBJDIR)/%.o: $(SRCDIR)/%.c $(INC_DIR)/*.h
+	@mkdir -p $(dir $@)
+	$(CC) $(FLAGS) -c -o $@ $<
 
 $(NAME) : $(LIBRARY) $(OBJS)
 	$(CC) $(FLAGS) $(OBJS) $(ADDFLAGS) $(LIBRARY) -o $(NAME)
@@ -41,7 +46,7 @@ $(LIBRARY) :
 	$(MAKELIB)
 
 clean :
-	rm -rf $(OBJS)
+	rm -rf $(OBJDIR)
 	make clean $(LIBDIR)
 
 fclean : clean
