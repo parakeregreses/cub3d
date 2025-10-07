@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/07 16:19:37 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/07 16:33:20 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@
 
 // ============================ ASSETS ===============================
 
-# define WINDOWX 3000
+# define WINDOWX 2000
 # define WINDOWY 1700
 # define VERTICAL 1
 # define HORIZONTAL 0
@@ -33,7 +33,7 @@
 # define RIGHT 2
 # define FRONT 3
 
-# define wall_height WINDOWX/2
+# define wall_size WINDOWX/2
 # define OMEGA 90
 // # define screen_distance WINDOWX/(2 * tan(ft_rad(OMEGA/2)))
 // # define screen_distance 100

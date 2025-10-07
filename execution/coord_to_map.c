@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:59:36 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/07 15:02:43 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/07 17:06:41 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,9 @@ t_2d	coord_to_map(t_2d coord)
 {
 	t_2d	map_coord;
 
-	map_coord.x = coord.x / wall_height;
-	map_coord.y = coord.y / wall_height;
+	map_coord.x = (double) coord.x / (double) (wall_size);
+	map_coord.y = (double) coord.y / (double) (wall_size);
+	// printf("%f / %d = %f\n", coord.x, wall_size, map_coord.x);
+	// printf("%f / %d = %f\n\n", coord.y, wall_size, map_coord.y);
 	return (map_coord);
 }

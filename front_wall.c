@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 14:04:46 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/16 14:12:54 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/07 16:33:20 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 // 	i = 1;
 // 	while (map[player.x + i][player.y] != 1) // si regarde vers nord : x - i. si vers sud : x + i. si vers est : y + i. si vers ouest : y + i
 // 		i++;
-// 	x = (WINDOWX - wall_height)/2;
-// 	while (x < WINDOWX/2 + (WINDOWX - wall_height)/2)
-// 		draw_wall_x(x, wall_height/i, 0xffcabe93, img);
+// 	x = (WINDOWX - wall_size)/2;
+// 	while (x < WINDOWX/2 + (WINDOWX - wall_size)/2)
+// 		draw_wall_x(x, wall_size/i, 0xffcabe93, img);
 // }

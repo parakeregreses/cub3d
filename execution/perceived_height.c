@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 09:40:36 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/22 12:05:50 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/07 16:33:20 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,5 @@
 
 double	perceived_height(double wall_distance)
 {
-	return (wall_height * (wall_height / wall_distance));
+	return (wall_size * (wall_size / wall_distance));
 }

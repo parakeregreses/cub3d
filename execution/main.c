@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/07 16:27:29 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/07 17:07:55 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ void	front_wall(char **map, t_2d player, mlx_image_t	*img, int clr)
 	while (map[(int) player.x - i] && map[(int) player.x - i][(int) player.y] && map[(int) player.x - i][(int) player.y] != '1') // si regarde vers nord : x - i. si vers sud : x + i. si vers est : y + i. si vers ouest : y + i
 		printf("i = %d\n", i++);
 	printf("c'est parti ! i = %d\n", i);
-	x = (WINDOWX - wall_height)/2;
-	while (x < WINDOWX/2 + (WINDOWX - wall_height)/2)
-		draw_x(x++, wall_height/i, clr, img);
+	x = (WINDOWX - wall_size)/2;
+	while (x < WINDOWX/2 + (WINDOWX - wall_size)/2)
+		draw_x(x++, wall_size/i, clr, img);
 }
 
 int	main(void)
@@ -44,8 +44,6 @@ int	main(void)
 	map[4] = ft_strdup("1111111111");
 	map[5] = NULL;
 
-	player.x = 1;
-	player.y = 3;
 	id = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
 	if (id == NULL)
 	{
@@ -54,9 +52,10 @@ int	main(void)
 	}
 	img = mlx_new_image(id, WINDOWX, WINDOWY);
 	mlx_image_to_window(id, img, 0, 0);
-	// h = test(player, wall_height/2);
-	player = map_to_coord(2, 4, 0);
-	h = calcul(player, map, 11 * wall_height, 6 * wall_height);
+	player = map_to_coord(1, 3, 0);
+	printf("player.x = %f, player.y = %f\n", player.x, player.y);
+	h = calcul(player, map, 10 * wall_size, 5 * wall_size);
+	printf("ok\n");
 	int i = 0;
 	while (i < WINDOWX)
 	{
