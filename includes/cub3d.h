@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/06 12:41:55 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/07 13:36:54 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,17 @@
 
 # define wall_height WINDOWX/2
 # define screen_distance 1000
-# define M_PI	3.14159265358979323846
+# ifndef M_PI
+#  define M_PI	3.14159265358979323846
+# endif
+
+# define TOKEN_NO 0
+# define TOKEN_SO 1
+# define TOKEN_WE 2
+# define TOKEN_EA 3
+# define TOKEN_F  4
+# define TOKEN_C  5
+# define TOKEN_COUNT 6
 
 // ====== STRUCTURES ====== //
 
@@ -66,6 +76,36 @@ typedef struct s_list2d
 	double	y;
 }					t_2d;
 
+struct s_rule
+{
+	const char		*token;
+	void			(*validator)(const char *, enum e_error);
+	int				index;
+	enum e_error	error;	
+};
+
+// ====== ENUM ====== //
+
+enum e_error
+{
+	ERR_NO_PATH,
+	ERR_SO_PATH,
+	ERR_WE_PATH,
+	ERR_EA_PATH,
+	ERR_F_COLOR,
+	ERR_C_COLOR,
+	ERR_INVALID_TOKEN,
+	ERR_DUPLICATE_TOKEN,
+	ERR_MISSING_TOKEN,
+	ERR_INVALID_MAP,
+	ERR_FILE_OPEN,
+	ERR_NO_FILE_PROVIDED,
+	ERR_BAD_EXTENSION,
+	ERR_MLX_INIT,
+	ERR_MLX_WINDOW,
+	ERR_COUNT,
+};
+
 /*DISPLAY*/
 void	print_cub3d();
 void	ft_hook(void *param);
@@ -86,5 +126,15 @@ double	ft_rad(double angle);
 
 void	draw_wall(mlx_image_t *img);
 double	**test(t_2d player, int wall_ortho_distance);
+
+/* PARSING */
+int			check_valid_map_name(char *str);
+void		check_valid_map(int fd);
+const char	*skip_space(const char *str);
+const char	*match_token(const char *line, const char *token);
+void		check_required_elements(const char *map_file);
+
+/* ERROR HANDLING */
+void		exit_message(enum e_error error);
 
 #endif

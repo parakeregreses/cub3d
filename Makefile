@@ -7,6 +7,10 @@ SRCS = 	execution/main.c\
 		execution/map_to_coord.c\
 		execution/calcul_img.c\
 		execution/ft_rad.c\
+		execution/error.c\
+		execution/map_validation.c\
+		execution/rule_validation.c\
+		execution/token_utils.c\
 
 SRCDIR = execution
 OBJDIR = obj

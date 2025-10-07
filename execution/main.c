@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/23 17:30:53 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/07 13:29:09 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,13 +28,33 @@ void	front_wall(char **map, t_2d player, mlx_image_t	*img, int clr)
 		draw_x(x++, wall_height/i, clr, img);
 }
 
-int	main(void)
+int	init_program(t_data *data, char *map_file)
+{
+	int	fd;
+
+	(void)data;
+	fd = open(map_file, O_RDONLY);
+	if (fd < 0)
+		exit_message(ERR_FILE_OPEN);
+	close(fd);
+	check_required_elements(map_file);
+	return (0);
+}
+
+int	main(int argc, char **argv)
 {
 	char	**map;
 	void		*id;
 	mlx_image_t	*img;
 	t_2d	player;
 	double		**h;
+	t_data	data;
+
+	if (argc < 2)
+		exit_message(ERR_NO_FILE_PROVIDED);
+	if (check_valid_map_name(argv[1]))
+		exit_message(ERR_BAD_EXTENSION);
+	init_program(&data, argv[1]);
 
 	map = malloc(sizeof(char *) * 6);
 	map[0] = ft_strdup("1111111111");
