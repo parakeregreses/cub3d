@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:04:54 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/08 13:42:47 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/08 14:07:19 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy)
 		// printf("coordtomap1, x = %d, y = %d\n", (int) map_coord.x, (int) map_coord.y);
 		if (map[(int) map_coord.y][(int) map_coord.x] == '1') // dans quel sens est cette map ?
 		{
-			// printf("1 trouve pour %d, %d\n", (int) map_coord.x, (int) map_coord.y);
+			printf("1 trouve pour %d, %d\n", (int) map_coord.x, (int) map_coord.y);
 			return (wall_distance(player, ray));
 		}
 		ray.y = ray.y - (wall_size);
@@ -59,7 +59,7 @@ double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy)
 		ray.x = ray.x - (wall_size) * tan(angle); // le signe changera selon le cote
 		// printf("rayx = %f\n", ray.x);
 	}
-	// printf("error\n");
+	printf("error\n");
 	return (wall_distance(player, ray));
 }
 

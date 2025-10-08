@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/08 13:50:15 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/08 14:22:56 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,8 @@ int	main(void)
 	map = malloc(sizeof(char *) * 6);
 	map[0] = ft_strdup("1111111111");
 	map[1] = ft_strdup("1000000001");
-	map[2] = ft_strdup("1111111111");
-	map[3] = ft_strdup("1N10000001");
+	map[2] = ft_strdup("1000000001");
+	map[3] = ft_strdup("1000000N01");
 	map[4] = ft_strdup("1111111111");
 	map[5] = NULL;
 
@@ -52,7 +52,7 @@ int	main(void)
 	}
 	img = mlx_new_image(id, WINDOWX, WINDOWY);
 	mlx_image_to_window(id, img, 0, 0);
-	player = map_to_coord(1, 3, 0);
+	player = map_to_coord(3, 2, 0);
 	printf("player.x = %f, player.y = %f\n", player.x, player.y);
 	h = calcul(player, map, 10 * (wall_size), 5 * (wall_size));
 	printf("ok\n");

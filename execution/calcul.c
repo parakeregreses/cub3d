@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:22:58 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/08 13:49:56 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/08 14:20:49 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,8 +64,7 @@ double	**calcul(t_2d player, char **map, int mapx, int mapy)
 	h[0][0] = ft_rad(45);
 	while (x < WINDOWX)
 	{
-		printf("angle = %f\n", ft_deg(h[0][x]));
-		h[1][x] = perceived_height(ray_casting(h[0][x], map, player, mapx, mapy));
+		h[1][x] = perceived_height(ray_casting(h[0][x], map, player, mapx, mapy)) / cos(h[0][x]);
 		// printf("h[1][x] = %f\n", h[1][x]);
 		tangle = tan(h[0][x]);
 		x++;
@@ -83,14 +82,12 @@ double	**calcul2(t_2d player, char **map, int mapx, int mapy, double **h, int x)
 	double	tangle;
 	double	screen_distance;
 
-	printf("change !\n");
 	screen_distance = WINDOWX/(2 * tan(ft_rad(OMEGA/2)));
 	// printf("screendist = %f\n", screen_distance);
 	h[0][x] = ft_rad(0);
 	while (x < WINDOWX)
 	{
-		printf("angle = %f\n", ft_deg(h[0][x]));
-		h[1][x] = perceived_height(ray_casting(h[0][x], map, player, mapx, mapy));
+		h[1][x] = perceived_height(ray_casting(h[0][x], map, player, mapx, mapy)) / cos(h[0][x]);
 		tangle = tan(h[0][x]);
 		x++;
 		h[0][x] = atan(tangle + (1 / screen_distance));
