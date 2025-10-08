@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/08 17:14:45 by marvin           ###   ########.fr       */
+/*   Updated: 2025/10/08 18:09:29 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # include <sys/time.h>
 # include <stdlib.h>
 # include <math.h>
+# include <limits.h>
 # include "libft.h"
 
 // ============================ ASSETS ===============================
@@ -90,6 +91,10 @@ enum e_error
 	ERR_INVALID_TOKEN,
 	ERR_DUPLICATE_TOKEN,
 	ERR_MISSING_TOKEN,
+	ERR_INVALID_MAP_CHAR,
+	ERR_MAP_NOT_CLOSED,
+	ERR_PLAYER_MISSING,
+	ERR_PLAYER_MULTIPLE,
 	ERR_INVALID_MAP,
 	ERR_FILE_OPEN,
 	ERR_NO_FILE_PROVIDED,
@@ -135,7 +140,8 @@ void	draw_wall(mlx_image_t *img);
 
 /* PARSING */
 int			check_valid_map_name(char *str);
-void		check_valid_map(int fd);
+char		**check_valid_map(int fd, int *map_width, int *map_height);
+char		**ensure_valid_map(char *map_file, int *map_width, int *map_height);
 const char	*skip_space(const char *str);
 const char	*match_token(const char *line, const char *token);
 int			check_required_elements(const char *map_file);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:00 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/08 09:17:34 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/08 17:50:16 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,10 @@ static const char	*get_error_message(enum e_error error)
 	[ERR_INVALID_TOKEN] = "Invalid token in map file",
 	[ERR_DUPLICATE_TOKEN] = "Duplicate element definitions found in map file",
 	[ERR_MISSING_TOKEN] = "Missing elements (NO, SO, WE, EA, F, C)",
+	[ERR_INVALID_MAP_CHAR] = "Invalid character in map layout",
+	[ERR_MAP_NOT_CLOSED] = "Map must be closed by walls",
+	[ERR_PLAYER_MISSING] = "Player start position missing in map",
+	[ERR_PLAYER_MULTIPLE] = "Multiple player start positions found in map",
 	[ERR_INVALID_MAP] = "Invalid or unreadable map file",
 	[ERR_FILE_OPEN] = "Could not open map file",
 	[ERR_NO_FILE_PROVIDED] = "No map file provided",

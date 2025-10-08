@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/14 17:08:14 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/15 09:25:08 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/08 17:50:13 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,7 @@ char		*get_next_line(int fd);
 int			ft_abs(int i);
 int			tab_size(char **tab);
 char		**append_tabs_and_free(char **tab1, char **tab2);
+char		**add_line_in_tab(char **tab, char *line);
 char		**cut_tab_head(char **tab, int n);
 char		**cut_tab_tail(char **tab, int n);
 char		**delete_line_in_tab(char **old_tab, int i);
