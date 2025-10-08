@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/07 13:36:54 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/08 10:14:45 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,20 +24,19 @@
 
 // ============================ ASSETS ===============================
 
-# define NORTH 'N'
-# define SOUTH 'S'
-# define EAST 'E'
-# define WEST 'W'
-# define FLOOR '0'
-# define WALL '1'
-
-# define WINDOWX 3000
+# define WINDOWX 2000
 # define WINDOWY 1700
 # define VERTICAL 1
 # define HORIZONTAL 0
 
-# define wall_height WINDOWX/2
-# define screen_distance 1000
+# define LEFT 1
+# define RIGHT 2
+# define FRONT 3
+
+# define wall_size WINDOWX/2
+# define OMEGA 90
+// # define screen_distance WINDOWX/(2 * tan(ft_rad(OMEGA/2)))
+// # define screen_distance 100
 # ifndef M_PI
 #  define M_PI	3.14159265358979323846
 # endif
@@ -61,28 +60,15 @@ typedef struct	s_data
 	int		*floor;
 	int		*ceiling;
 	char	**map;
-	int		len;
-	int		large;
+	int		mapx;
+	int		mapy;
 }				t_data;
-
-typedef struct	s_game
-{
-	void		*mlxptr;
-}				t_game;
 
 typedef struct s_list2d
 {
 	double	x;
 	double	y;
 }					t_2d;
-
-struct s_rule
-{
-	const char		*token;
-	void			(*validator)(const char *, enum e_error);
-	int				index;
-	enum e_error	error;	
-};
 
 // ====== ENUM ====== //
 
@@ -106,6 +92,14 @@ enum e_error
 	ERR_COUNT,
 };
 
+struct s_rule
+{
+	const char		*token;
+	void			(*validator)(const char *, enum e_error);
+	enum e_error	error;
+	int				index;	
+};
+
 /*DISPLAY*/
 void	print_cub3d();
 void	ft_hook(void *param);
@@ -113,12 +107,17 @@ void	ft_hook(void *param);
 /*IMAGE*/
 void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
 
+/* RAY CASTING */
+t_2d	coord_to_map(t_2d coord);
+double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
+
 /*CALCULUS*/
+double	**calcul(t_2d player, char **map, int mapx, int mapy);
 void	draw_x(int x, int height, int clr, mlx_image_t	*img);
 double	perceived_height(double wall_distance);
-t_2d	map_to_coord(int x, int y);
+t_2d	map_to_coord(int x, int y, int mode);
 double	wall_distance(t_2d player, t_2d wall);
-int		fill_tab(double ***h, int xscreen, t_2d wall, t_2d player, int direction, int wall_ortho_distance);
+double	**fill_tab(double **h, int xscreen, t_2d wall, t_2d player, int direction, int wall_ortho_distance);
 
 
 /* UTILS */
@@ -132,7 +131,9 @@ int			check_valid_map_name(char *str);
 void		check_valid_map(int fd);
 const char	*skip_space(const char *str);
 const char	*match_token(const char *line, const char *token);
-void		check_required_elements(const char *map_file);
+int			check_required_elements(const char *map_file);
+void		ensure_required(const int seen[], const struct s_rule rules[],
+			size_t rule_count, int fd);
 
 /* ERROR HANDLING */
 void		exit_message(enum e_error error);

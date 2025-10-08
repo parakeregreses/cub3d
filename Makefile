@@ -7,16 +7,22 @@ SRCS = 	execution/main.c\
 		execution/map_to_coord.c\
 		execution/calcul_img.c\
 		execution/ft_rad.c\
-		execution/error.c\
-		execution/map_validation.c\
-		execution/rule_validation.c\
-		execution/token_utils.c\
+		execution/coord_to_map.c\
+		execution/calcul.c\
+		execution/ray_casting.c\
+		parsing/error.c\
+		parsing/map_validation.c\
+		parsing/rule_validation.c\
+		parsing/rule_validation_utils.c\
+		parsing/token_utils.c\
 
-SRCDIR = execution
+SRCDIRS = execution parsing
 OBJDIR = obj
 INC_DIR = includes
 
-OBJS = $(SRCS:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
+OBJS = $(addprefix $(OBJDIR)/,$(notdir $(SRCS:.c=.o)))
+
+vpath %.c $(SRCDIRS)
 
 INCLUDE = includes
 
@@ -39,7 +45,7 @@ all : $(NAME)
 
 bonus : $(NAME)
 
-$(OBJDIR)/%.o: $(SRCDIR)/%.c $(INC_DIR)/*.h
+$(OBJDIR)/%.o: %.c $(INC_DIR)/cub3d.h
 	@mkdir -p $(dir $@)
 	$(CC) $(FLAGS) -c -o $@ $<
 
@@ -59,4 +65,4 @@ fclean : clean
 
 re : fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re

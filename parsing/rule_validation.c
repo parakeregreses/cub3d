@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:11:04 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/07 13:33:45 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/08 09:34:01 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,45 +21,47 @@ static void	validate_texture_payload(const char *payload, enum e_error error)
 		exit_message(error);
 }
 
+static const char	*parse_rgb_component(const char *cursor, enum e_error error)
+{
+	int	value;
+	int	digits;
+
+	cursor = skip_space(cursor);
+	value = 0;
+	digits = 0;
+	while (cursor[digits] && ft_isdigit(cursor[digits]))
+	{
+		value = value * 10 + (cursor[digits] - '0');
+		if (value > 255)
+			exit_message(error);
+		digits++;
+	}
+	if (digits == 0)
+		exit_message(error);
+	return (skip_space(cursor + digits));
+}
+
 static void	validate_rgb_payload(const char *payload, enum e_error error)
 {
 	const char	*cursor;
-	int			count;
-	int			value;
-	int			digits;
+	int			i;
 
 	if (!payload)
 		exit_message(error);
 	cursor = payload;
-	count = 0;
-	while (count < 3)
+	i = 0;
+	while (i < 3)
 	{
-		cursor = skip_space(cursor);
-		value = 0;
-		digits = 0;
-		while (cursor[digits] && ft_isdigit(cursor[digits]))
-		{
-			value = value * 10 + (cursor[digits] - '0');
-			if (value > 255)
-				exit_message(error);
-			digits++;
-		}
-		if (digits == 0)
-			exit_message(error);
-		cursor += digits;
-		cursor = skip_space(cursor);
-		count++;
-		if (count < 3)
+		cursor = parse_rgb_component(cursor, error);
+		if (++i < 3)
 		{
 			if (*cursor != ',')
 				exit_message(error);
-			cursor++;
+			cursor = skip_space(cursor + 1);
 		}
 	}
 	cursor = skip_space(cursor);
-	if (*cursor == '\r')
-		cursor++;
-	if (*cursor == '\n')
+	while (*cursor == '\r' || *cursor == '\n')
 		cursor++;
 	cursor = skip_space(cursor);
 	if (*cursor != '\0')
@@ -78,7 +80,6 @@ static void	process_line(char *line, int seen[],
 		payload = match_token(line, rules[i].token);
 		if (payload)
 		{
-			ft_printf("Texture path: '%s'\n", payload);
 			rules[i].validator(payload, rules[i].error);
 			seen[rules[i].index]++;
 		}
@@ -86,23 +87,13 @@ static void	process_line(char *line, int seen[],
 	}
 }
 
-static void	ensure_required(const int seen[], const struct s_rule rules[],
-	size_t rule_count)
+int enough_elements_seen(const int seen[])
 {
-	size_t	i;
-
-	i = 0;
-	while (i < rule_count)
-	{
-		if (seen[rules[i].index] == 0)
-			exit_message(ERR_MISSING_TOKEN);
-		if (seen[rules[i].index] > 1)
-			exit_message(ERR_DUPLICATE_TOKEN);
-		i++;
-	}
+	return (seen[TOKEN_NO] && seen[TOKEN_SO] && seen[TOKEN_WE]
+		&& seen[TOKEN_EA] && seen[TOKEN_F] && seen[TOKEN_C]);
 }
 
-void	check_required_elements(const char *map_file)
+int check_required_elements(const char *map_file)
 {
 	char				*line;
 	int					fd;
@@ -125,8 +116,11 @@ void	check_required_elements(const char *map_file)
 	{
 		process_line(line, seen, rules, sizeof(rules) / sizeof(rules[0]));
 		free(line);
+		if (enough_elements_seen(seen))
+			break ;
 		line = get_next_line(fd);
 	}
-	close(fd);
-	ensure_required(seen, rules, sizeof(rules) / sizeof(rules[0]));
+	ensure_required(seen, rules, sizeof(rules) / sizeof(rules[0]), fd);
+	return (fd);
 }
+	

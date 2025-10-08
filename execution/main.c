@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/07 13:29:09 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/08 10:14:52 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,21 +23,21 @@ void	front_wall(char **map, t_2d player, mlx_image_t	*img, int clr)
 	while (map[(int) player.x - i] && map[(int) player.x - i][(int) player.y] && map[(int) player.x - i][(int) player.y] != '1') // si regarde vers nord : x - i. si vers sud : x + i. si vers est : y + i. si vers ouest : y + i
 		printf("i = %d\n", i++);
 	printf("c'est parti ! i = %d\n", i);
-	x = (WINDOWX - wall_height)/2;
-	while (x < WINDOWX/2 + (WINDOWX - wall_height)/2)
-		draw_x(x++, wall_height/i, clr, img);
+	x = (WINDOWX - wall_size)/2;
+	while (x < WINDOWX/2 + (WINDOWX - wall_size)/2)
+		draw_x(x++, wall_size/i, clr, img);
 }
 
-int	init_program(t_data *data, char *map_file)
+int	ensure_valid_map(t_data *data, char *map_file)
 {
 	int	fd;
 
 	(void)data;
-	fd = open(map_file, O_RDONLY);
-	if (fd < 0)
-		exit_message(ERR_FILE_OPEN);
+	if (check_valid_map_name(map_file))
+		exit_message(ERR_BAD_EXTENSION);
+	fd = check_required_elements(map_file);
+	check_valid_map(fd);
 	close(fd);
-	check_required_elements(map_file);
 	return (0);
 }
 
@@ -52,20 +52,16 @@ int	main(int argc, char **argv)
 
 	if (argc < 2)
 		exit_message(ERR_NO_FILE_PROVIDED);
-	if (check_valid_map_name(argv[1]))
-		exit_message(ERR_BAD_EXTENSION);
-	init_program(&data, argv[1]);
+	ensure_valid_map(&data, argv[1]);
 
 	map = malloc(sizeof(char *) * 6);
 	map[0] = ft_strdup("1111111111");
 	map[1] = ft_strdup("1000000001");
-	map[2] = ft_strdup("1000111111");
-	map[3] = ft_strdup("1N00000001");
+	map[2] = ft_strdup("1111111111");
+	map[3] = ft_strdup("1N10000001");
 	map[4] = ft_strdup("1111111111");
 	map[5] = NULL;
 
-	player.x = 2;
-	player.y = 4;
 	id = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
 	if (id == NULL)
 	{
@@ -74,11 +70,14 @@ int	main(int argc, char **argv)
 	}
 	img = mlx_new_image(id, WINDOWX, WINDOWY);
 	mlx_image_to_window(id, img, 0, 0);
-	h = test(player, wall_height/2);
+	player = map_to_coord(1, 3, 0);
+	printf("player.x = %f, player.y = %f\n", player.x, player.y);
+	h = calcul(player, map, 10 * wall_size, 5 * wall_size);
+	printf("ok\n");
 	int i = 0;
 	while (i < WINDOWX)
 	{
-		printf("attention la team, i = %d, h[i] = %f\n", i, h[1][i]);
+		// printf("attention la team, i = %d, h[i] = %f\n", i, h[1][i]);
 		draw_x(i, h[1][i], 0xffff009d, img);
 		i++;
 	}
