@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 12:03:46 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/07 16:33:20 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/08 10:54:55 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void	draw_wall(mlx_image_t *img)
 	x = 0;
 	h[0] = WINDOWY;
 	clr[0] = 0xfffff000;
-	while (x < WINDOWX && h[x] > wall_size)
+	while (x < WINDOWX && h[x] > (wall_size))
 	{
 		// draw_wall_x(x, h, 0xffff0000, img);
 		x++;

@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/07 16:33:20 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/08 13:11:30 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
 /* RAY CASTING */
 t_2d	coord_to_map(t_2d coord);
 double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
+double	ray_casting2(double angle, char **map, t_2d player, int mapx, int mapy);
 
 /*CALCULUS*/
 double	**calcul(t_2d player, char **map, int mapx, int mapy);
@@ -82,6 +83,7 @@ double	**fill_tab(double **h, int xscreen, t_2d wall, t_2d player, int direction
 
 /* UTILS */
 double	ft_rad(double angle);
+double	ft_deg(double angle);
 
 void	draw_wall(mlx_image_t *img);
 double	**test(t_2d player, int wall_ortho_distance);

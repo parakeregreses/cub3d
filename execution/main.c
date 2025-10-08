@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/07 17:07:55 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/08 13:50:15 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ void	front_wall(char **map, t_2d player, mlx_image_t	*img, int clr)
 	while (map[(int) player.x - i] && map[(int) player.x - i][(int) player.y] && map[(int) player.x - i][(int) player.y] != '1') // si regarde vers nord : x - i. si vers sud : x + i. si vers est : y + i. si vers ouest : y + i
 		printf("i = %d\n", i++);
 	printf("c'est parti ! i = %d\n", i);
-	x = (WINDOWX - wall_size)/2;
-	while (x < WINDOWX/2 + (WINDOWX - wall_size)/2)
-		draw_x(x++, wall_size/i, clr, img);
+	x = (WINDOWX - (wall_size))/2;
+	while (x < WINDOWX/2 + (WINDOWX - (wall_size))/2)
+		draw_x(x++, (wall_size)/i, clr, img);
 }
 
 int	main(void)
@@ -54,7 +54,7 @@ int	main(void)
 	mlx_image_to_window(id, img, 0, 0);
 	player = map_to_coord(1, 3, 0);
 	printf("player.x = %f, player.y = %f\n", player.x, player.y);
-	h = calcul(player, map, 10 * wall_size, 5 * wall_size);
+	h = calcul(player, map, 10 * (wall_size), 5 * (wall_size));
 	printf("ok\n");
 	int i = 0;
 	while (i < WINDOWX)
@@ -63,6 +63,19 @@ int	main(void)
 		draw_x(i, h[1][i], 0xffff009d, img);
 		i++;
 	}
+	// int i = 0;
+	// while (i < WINDOWX)
+	// {
+	// 	// printf("attention la team, i = %d, h[i] = %f\n", i, h[1][i]);
+	// 	colorpixel(img, i, WINDOWY - 100 * h[0][i], 0xffff009d);
+	// 	if (ft_deg(h[0][i]) < 1)
+	// 	{
+	// 		int	j = 0;
+	// 		while (j < WINDOWY)
+	// 			colorpixel(img, i, j++, 0xff009dff);
+	// 	}
+	// 	i++;
+	// }
 	mlx_loop_hook(id, ft_hook, id);
 	mlx_loop(id);
 	mlx_terminate(id);
