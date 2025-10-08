@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:04:54 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/08 15:41:34 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/08 16:03:47 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,10 +55,12 @@ double	ray_casting_horizontal(double angle, char **map, t_2d player, int mapx, i
 	while (0 <= ray.x && ray.x <= mapx && 0 <= ray.y && ray.y <= mapy)
 	{
 		map_coord = coord_to_map(ray);
+		if (map_coord.y >= 1)
+			map_coord.y = map_coord.y - 1;
 		// printf("coordtomap1, x = %d, y = %d\n", (int) map_coord.x, (int) map_coord.y);
 		if (map[(int) map_coord.x][(int) map_coord.y] == '1') // dans quel sens est cette map ?
 		{
-			printf("1 trouve pour %d, %d\n", (int) map_coord.x, (int) map_coord.y);
+			printf("hor 1 trouve pour %d, %d\n", (int) map_coord.x, (int) map_coord.y);
 			return (wall_distance(player, ray));
 		}
 		ray.y = ray.y - (wall_size);
@@ -66,7 +68,7 @@ double	ray_casting_horizontal(double angle, char **map, t_2d player, int mapx, i
 		ray.x = ray.x - (wall_size) * tan(angle); // le signe changera selon le cote
 		// printf("rayx = %f\n", ray.x);
 	}
-	printf("error\n");
+	printf("hor error\n");
 	return (wall_distance(player, ray));
 }
 
@@ -80,10 +82,12 @@ double	ray_casting_vertical(double angle, char **map, t_2d player, int mapx, int
 	while (0 <= ray.x && ray.x <= mapx && 0 <= ray.y && ray.y <= mapy)
 	{
 		map_coord = coord_to_map(ray);
-		// printf("coordtomap1, x = %d, y = %d\n", (int) map_coord.x, (int) map_coord.y);
+		printf("coordtomapvert, x = %f, y = %f\n", map_coord.x, map_coord.y);
+		if (map_coord.x >= 1)
+			map_coord.x = map_coord.x - 1;
 		if (map[(int) map_coord.x][(int) map_coord.y] == '1') // dans quel sens est cette map ?
 		{
-			printf("1 trouve pour %d, %d\n", (int) map_coord.x, (int) map_coord.y);
+			printf("vert 1 trouve pour %d, %d\n", (int) map_coord.x, (int) map_coord.y);
 			return (wall_distance(player, ray));
 		}
 		ray.x = ray.x - (wall_size);
@@ -91,7 +95,7 @@ double	ray_casting_vertical(double angle, char **map, t_2d player, int mapx, int
 		ray.y = ray.y - (wall_size) / tan(angle); // le signe changera selon le cote
 		// printf("rayx = %f\n", ray.x);
 	}
-	printf("error\n");
+	printf("vert error\n");
 	return (wall_distance(player, ray));
 }
 

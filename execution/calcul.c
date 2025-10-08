@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:22:58 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/08 15:42:32 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/08 16:04:05 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,8 +61,8 @@ double	**calcul(t_2d player, char **map, int mapx, int mapy)
 	h[0] = malloc(sizeof(double *) * WINDOWX);
 	h[1] = malloc(sizeof(double *) * WINDOWX);
 	x = 0;
-	h[0][0] = ft_rad(45);
-	while (x < WINDOWX)
+	h[0][0] = ft_rad(44);
+	while (x < 1000) //WINDOWX)
 	{
 		h[1][x] = perceived_height(ray_casting(h[0][x], map, player, mapx, mapy));
 		h[1][x] = h[1][x]  / cos(h[0][x]); // fish eye
