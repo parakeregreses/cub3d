@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/08 15:22:23 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/08 16:26:05 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,11 +44,12 @@ int	main(void)
 	// map[4] = ft_strdup("1111111111");
 	// map[5] = NULL;
 
-	map = malloc(sizeof(char *) * 4);
-	map[0] = ft_strdup("1111");
-	map[1] = ft_strdup("10N1");
-	map[2] = ft_strdup("1111");
-	map[3] = NULL;
+	map = malloc(sizeof(char *) * 5);
+	map[0] = ft_strdup("1111111");
+	map[1] = ft_strdup("1010001");
+	map[2] = ft_strdup("10000N1");
+	map[3] = ft_strdup("1111111");
+	map[4] = NULL;
 
 	id = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
 	if (id == NULL)
@@ -58,9 +59,9 @@ int	main(void)
 	}
 	img = mlx_new_image(id, WINDOWX, WINDOWY);
 	mlx_image_to_window(id, img, 0, 0);
-	player = map_to_coord(1, 2, 0);
+	player = map_to_coord(2, 5, 0);
 	printf("player.x = %f, player.y = %f\n", player.x, player.y);
-	h = calcul(player, map, 3 * (wall_size), 4 * (wall_size));
+	h = calcul(player, map, 4 * (wall_size), 7 * (wall_size));
 	printf("ok\n");
 	int i = 0;
 	while (i < WINDOWX)
