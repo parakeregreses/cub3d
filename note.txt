@@ -1,13 +1,5 @@
-PARSING
-
-verifier que le fichier se termine par ".cub"
-
-get_next_line
-
-mettre les 4 chemins dans t_data (allouees)
--> verifier que les chemins sont bons et correspondent a une vraie texture
-
-mettre les couleurs du sol et du plafond dans map (tableau de int alloue de taille 3)
--> verifier que les nombres sont bien situes entre 255 et 0
-
-il faudrait que le parsing mettre les murs dans le bon sens genre | ou _
+A faire : 
+- afficher texture sur les murs
+- la texture doit etre differente selon le cote du mur qu'on regarde (north west south east)
+- deplacement et regards
+- actuellemnt si l'utilisateur change la taille de la fenetre, l'image garde une taille fixe
