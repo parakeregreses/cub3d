@@ -6,7 +6,11 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2025/10/08 10:14:45 by quclaque         ###   ########.fr       */
+=======
+/*   Updated: 2025/10/08 16:53:56 by jlaine-b         ###   ########.fr       */
+>>>>>>> 816e525bb1d3d2ede4c2424c4aa5f069ee9404b5
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +68,12 @@ typedef struct	s_data
 	int		mapy;
 }				t_data;
 
+typedef struct	s_player
+{
+	t_2d	position;
+	t_2d	look;
+}			t_player;
+
 typedef struct s_list2d
 {
 	double	x;
@@ -101,7 +111,7 @@ struct s_rule
 };
 
 /*DISPLAY*/
-void	print_cub3d();
+void	print_cub3d(double **h);
 void	ft_hook(void *param);
 
 /*IMAGE*/
@@ -110,21 +120,21 @@ void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
 /* RAY CASTING */
 t_2d	coord_to_map(t_2d coord);
 double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
+double	ray_casting2(double angle, char **map, t_2d player, int mapx, int mapy);
 
 /*CALCULUS*/
 double	**calcul(t_2d player, char **map, int mapx, int mapy);
 void	draw_x(int x, int height, int clr, mlx_image_t	*img);
-double	perceived_height(double wall_distance);
+double	height(double wall_distance);
 t_2d	map_to_coord(int x, int y, int mode);
 double	wall_distance(t_2d player, t_2d wall);
-double	**fill_tab(double **h, int xscreen, t_2d wall, t_2d player, int direction, int wall_ortho_distance);
 
 
 /* UTILS */
 double	ft_rad(double angle);
+double	ft_deg(double angle);
 
 void	draw_wall(mlx_image_t *img);
-double	**test(t_2d player, int wall_ortho_distance);
 
 /* PARSING */
 int			check_valid_map_name(char *str);

@@ -5,7 +5,6 @@ SRCS = 	execution/main.c\
 		execution/color_pixel.c\
 		execution/wall_distance.c\
 		execution/map_to_coord.c\
-		execution/calcul_img.c\
 		execution/ft_rad.c\
 		execution/coord_to_map.c\
 		execution/calcul.c\
