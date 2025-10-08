@@ -6,12 +6,11 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:22 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/08 19:02:26 by marvin           ###   ########.fr       */
+/*   Updated: 2025/10/08 19:05:34 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-#include <limits.h>
 
 static int	is_player_char(char c)
 {
@@ -116,6 +115,16 @@ static void	abort_empty_map(char **lines)
 	exit_message(ERR_INVALID_MAP);
 }
 
+static int	handle_blank_line(char *line, int started)
+{
+	if (!is_line_blank(line))
+		return (0);
+	free(line);
+	if (!started)
+		return (1);
+	return (-1);
+}
+
 static void	validate_trailing_content(int fd, char **map_lines)
 {
 	char	*line;
@@ -134,6 +143,29 @@ static void	validate_trailing_content(int fd, char **map_lines)
 	}
 }
 
+static int	process_map_line(int fd, char ***lines, char **line, int *started)
+{
+	int	status;
+
+	status = handle_blank_line(*line, *started);
+	if (status != 0)
+	{
+		if (status == -1)
+		{
+			*line = NULL;
+			return (0);
+		}
+		*line = get_next_line(fd);
+		return (1);
+	}
+	trim_line_end(*line);
+	validate_line_characters(*line);
+	*lines = append_line_or_exit(*lines, *line);
+	*started = 1;
+	*line = get_next_line(fd);
+	return (1);
+}
+
 static char	**collect_map_lines(int fd)
 {
 	char	**lines;
@@ -142,19 +174,11 @@ static char	**collect_map_lines(int fd)
 
 	lines = create_line_array();
 	started = 0;
-	while ((line = get_next_line(fd)))
+	line = get_next_line(fd);
+	while (line)
 	{
-		if (is_line_blank(line))
-		{
-			free(line);
-			if (!started)
-				continue ;
+		if (!process_map_line(fd, &lines, &line, &started))
 			break ;
-		}
-		trim_line_end(line);
-		validate_line_characters(line);
-		lines = append_line_or_exit(lines, line);
-		started = 1;
 	}
 	if (!started)
 		abort_empty_map(lines);
