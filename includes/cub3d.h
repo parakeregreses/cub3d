@@ -3,16 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2025/10/08 10:14:45 by quclaque         ###   ########.fr       */
-=======
-/*   Updated: 2025/10/08 16:53:56 by jlaine-b         ###   ########.fr       */
->>>>>>> 816e525bb1d3d2ede4c2424c4aa5f069ee9404b5
+/*   Updated: 2025/10/08 17:14:45 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #ifndef CUB3D_H
 # define CUB3D_H
@@ -68,17 +65,17 @@ typedef struct	s_data
 	int		mapy;
 }				t_data;
 
-typedef struct	s_player
-{
-	t_2d	position;
-	t_2d	look;
-}			t_player;
-
 typedef struct s_list2d
 {
 	double	x;
 	double	y;
 }					t_2d;
+
+typedef struct	s_player
+{
+	t_2d	position;
+	t_2d	look;
+}			t_player;
 
 // ====== ENUM ====== //
 

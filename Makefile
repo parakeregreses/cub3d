@@ -49,7 +49,7 @@ $(OBJDIR)/%.o: %.c $(INC_DIR)/cub3d.h
 	$(CC) $(FLAGS) -c -o $@ $<
 
 $(NAME) : $(LIBRARY) $(OBJS)
-	$(CC) $(FLAGS) $(OBJS) $(ADDFLAGS) $(LIBRARY) -o $(NAME)
+	$(CC) $(FLAGS) $(OBJS) $(LIBRARY) $(ADDFLAGS) -o $(NAME)
 
 $(LIBRARY) :
 	$(MAKELIB)
