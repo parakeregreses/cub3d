@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/08 19:05:00 by marvin           ###   ########.fr       */
+/*   Updated: 2025/10/09 09:48:10 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,13 +118,14 @@ static void	print_map(char **map)
 
 char	**ensure_valid_map(char *map_file, int *map_width, int *map_height)
 {
-	int	fd;
 	char	**map;
+	int		fd;
 
 	if (check_valid_map_name(map_file))
 		exit_message(ERR_BAD_EXTENSION);
 	fd = check_required_elements(map_file);
 	map = check_valid_map(fd, map_width, map_height);
+	//setup_player(map);
 	close(fd);
 	return (map);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_validation.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:22 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/08 19:05:34 by marvin           ###   ########.fr       */
+/*   Updated: 2025/10/09 10:59:18 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,17 +84,6 @@ static void	abort_with_grid_error(char **grid, enum e_error error)
 	exit_message(error);
 }
 
-static char	**create_line_array(void)
-{
-	char	**lines;
-
-	lines = malloc(sizeof(char *));
-	if (!lines)
-		exit_message(ERR_INVALID_MAP);
-	lines[0] = NULL;
-	return (lines);
-}
-
 static char	**append_line_or_exit(char **map_lines, char *line)
 {
 	char	**tmp;
@@ -107,12 +96,6 @@ static char	**append_line_or_exit(char **map_lines, char *line)
 		exit_message(ERR_INVALID_MAP);
 	}
 	return (tmp);
-}
-
-static void	abort_empty_map(char **lines)
-{
-	free_tab((void **)lines);
-	exit_message(ERR_INVALID_MAP);
 }
 
 static int	handle_blank_line(char *line, int started)
@@ -172,7 +155,10 @@ static char	**collect_map_lines(int fd)
 	char	*line;
 	int		started;
 
-	lines = create_line_array();
+	lines = malloc(sizeof(char *));
+	if (!lines)
+		exit_message(ERR_INVALID_MAP);
+	lines[0] = NULL;
 	started = 0;
 	line = get_next_line(fd);
 	while (line)
@@ -181,7 +167,10 @@ static char	**collect_map_lines(int fd)
 			break ;
 	}
 	if (!started)
-		abort_empty_map(lines);
+	{
+		free_tab((void **)lines);
+		exit_message(ERR_INVALID_MAP);
+	}
 	validate_trailing_content(fd, lines);
 	return (lines);
 }
@@ -309,6 +298,7 @@ static void	validate_enclosure(char **grid, size_t width, size_t height)
 
 int	check_valid_map_name(char *str)
 {
+	char	*basename;
 	size_t	len;
 
 	if (!str)
@@ -317,6 +307,13 @@ int	check_valid_map_name(char *str)
 	if (len <= 4)
 		return (1);
 	if (ft_strncmp(str + len - 4, ".cub", 4) != 0)
+		return (1);
+	basename = ft_strrchr(str, '/');
+	if (basename)
+		basename++;
+	else
+		basename = str;
+	if (ft_strlen(basename) <= 4)
 		return (1);
 	return (0);
 }
@@ -327,7 +324,7 @@ char	**check_valid_map(int fd, int *map_width, int *map_height)
 	char		**grid;
 	size_t		width;
 	size_t		height;
-	int		player_count;
+	int			player_count;
 
 	map_lines = collect_map_lines(fd);
 	grid = create_padded_map(map_lines, &width, &height, &player_count);
@@ -345,4 +342,3 @@ char	**check_valid_map(int fd, int *map_width, int *map_height)
 		*map_height = (int)height;
 	return (grid);
 }
-	
