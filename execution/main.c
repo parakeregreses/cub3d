@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/09 09:48:10 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/10 10:20:34 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,6 @@ char	**ensure_valid_map(char *map_file, int *map_width, int *map_height)
 		exit_message(ERR_BAD_EXTENSION);
 	fd = check_required_elements(map_file);
 	map = check_valid_map(fd, map_width, map_height);
-	close(fd);
 	return (map);
 }
 
@@ -142,6 +141,7 @@ int	main(int argc, char **argv)
 		exit_message(ERR_NO_FILE_PROVIDED);
 	map = ensure_valid_map(argv[1], &map_width, &map_height);
 	print_map(map);
+	free_tab((void **)map);
 
 	map = malloc(sizeof(char *) * 5);
 	map[0] = ft_strdup("1111111");

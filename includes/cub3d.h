@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/08 18:09:29 by marvin           ###   ########.fr       */
+/*   Updated: 2025/10/10 10:52:49 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,9 +51,35 @@
 # define TOKEN_C  5
 # define TOKEN_COUNT 6
 
+// ====== ENUM ====== //
+
+enum e_error
+{
+	ERR_NO_PATH,
+	ERR_SO_PATH,
+	ERR_WE_PATH,
+	ERR_EA_PATH,
+	ERR_F_COLOR,
+	ERR_C_COLOR,
+	ERR_COULDNT_ALLOC,
+	ERR_DUPLICATE_TOKEN,
+	ERR_MISSING_TOKEN,
+	ERR_INVALID_MAP_CHAR,
+	ERR_MAP_NOT_CLOSED,
+	ERR_PLAYER_MISSING,
+	ERR_PLAYER_MULTIPLE,
+	ERR_INVALID_MAP,
+	ERR_FILE_OPEN,
+	ERR_NO_FILE_PROVIDED,
+	ERR_BAD_EXTENSION,
+	ERR_MLX_INIT,
+	ERR_MLX_WINDOW,
+	ERR_COUNT,
+};
+
 // ====== STRUCTURES ====== //
 
-typedef struct	s_data
+typedef struct s_data
 {
 	char	*north;
 	char	*south;
@@ -72,44 +98,48 @@ typedef struct s_list2d
 	double	y;
 }					t_2d;
 
-typedef struct	s_player
+typedef struct s_player
 {
 	t_2d	position;
 	t_2d	look;
 }			t_player;
 
-// ====== ENUM ====== //
-
-enum e_error
+typedef struct s_queue_node
 {
-	ERR_NO_PATH,
-	ERR_SO_PATH,
-	ERR_WE_PATH,
-	ERR_EA_PATH,
-	ERR_F_COLOR,
-	ERR_C_COLOR,
-	ERR_INVALID_TOKEN,
-	ERR_DUPLICATE_TOKEN,
-	ERR_MISSING_TOKEN,
-	ERR_INVALID_MAP_CHAR,
-	ERR_MAP_NOT_CLOSED,
-	ERR_PLAYER_MISSING,
-	ERR_PLAYER_MULTIPLE,
-	ERR_INVALID_MAP,
-	ERR_FILE_OPEN,
-	ERR_NO_FILE_PROVIDED,
-	ERR_BAD_EXTENSION,
-	ERR_MLX_INIT,
-	ERR_MLX_WINDOW,
-	ERR_COUNT,
-};
+	size_t	x;
+	size_t	y;
+}	t_queue_node;
+
+typedef struct s_map_size
+{
+	size_t	width;
+	size_t	height;
+}	t_map_size;
+
+typedef struct s_bfs_data
+{
+	unsigned char	*visited;
+	t_queue_node	*queue;
+	size_t			head;
+	size_t			tail;
+	size_t			width;
+	size_t			height;
+	int				fd;
+}	t_bfs_data;
+
+typedef struct s_grid_params
+{
+	size_t	width;
+	int		*player_count;
+}	t_grid_params;
 
 struct s_rule
 {
 	const char		*token;
-	void			(*validator)(const char *, enum e_error);
+	void			(*validator)(const char *, enum e_error, int fd);
 	enum e_error	error;
-	int				index;	
+	int				index;
+	int				fd;
 };
 
 /*DISPLAY*/
@@ -150,5 +180,6 @@ void		ensure_required(const int seen[], const struct s_rule rules[],
 
 /* ERROR HANDLING */
 void		exit_message(enum e_error error);
+void		exit_message_with_fd(enum e_error error, int fd);
 
 #endif
