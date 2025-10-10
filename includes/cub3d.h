@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/10 10:52:49 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/10 11:26:33 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,7 @@ enum e_error
 	ERR_MAP_NOT_CLOSED,
 	ERR_PLAYER_MISSING,
 	ERR_PLAYER_MULTIPLE,
+	ERR_MAP_DISCONNECTED,
 	ERR_INVALID_MAP,
 	ERR_FILE_OPEN,
 	ERR_NO_FILE_PROVIDED,

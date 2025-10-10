@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:00 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/10 10:34:24 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/10 11:26:33 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,12 +28,11 @@ static const char	*get_error_message(enum e_error error)
 	[ERR_MAP_NOT_CLOSED] = "Map must be closed by walls",
 	[ERR_PLAYER_MISSING] = "Player start position missing in map",
 	[ERR_PLAYER_MULTIPLE] = "Multiple player start positions found in map",
+	[ERR_MAP_DISCONNECTED] = "Map walkable area must be fully connected",
 	[ERR_INVALID_MAP] = "Invalid or unreadable map file",
 	[ERR_FILE_OPEN] = "Could not open map file",
 	[ERR_NO_FILE_PROVIDED] = "No map file provided",
 	[ERR_BAD_EXTENSION] = "Wrong map file extension or not a valid file",
-	[ERR_MLX_INIT] = "MLX initialization failed",
-	[ERR_MLX_WINDOW] = "MLX window creation failed",
 	};
 
 	if ((size_t)error >= ERR_COUNT || !messages[error])

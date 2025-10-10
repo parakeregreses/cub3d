@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:22 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/10 11:08:23 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/10 11:28:26 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,12 @@ static int	is_walkable(char c)
 
 static int	is_valid_map_char(char c)
 {
-    return (c == '0' || c == '1' || is_player_char(c) || c == ' ');
+	return (c == '0' || c == '1' || is_player_char(c) || c == ' ');
 }
 
 static int	is_map_cell(char c)
 {
-    return (c == '1' || is_walkable(c));
+	return (c == '1' || is_walkable(c));
 }
 
 static int	is_line_blank(const char *line)
@@ -371,7 +371,7 @@ static void	verify_all_connected(t_bfs_data *data, char **grid, unsigned char *v
 		while (x < data->width)
 		{
 			if (is_map_cell(grid[y][x]) && !visited[y * data->width + x])
-				abort_with_grid_error(grid, ERR_INVALID_MAP, data->fd);
+				abort_with_grid_error(grid, ERR_MAP_DISCONNECTED, data->fd);
 			x++;
 		}
 		y++;
