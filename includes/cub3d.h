@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/08 16:53:56 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/10 17:31:50 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,17 +54,17 @@ typedef struct	s_data
 	int		mapy;
 }				t_data;
 
-typedef struct	s_player
-{
-	t_2d	position;
-	t_2d	look;
-}			t_player;
-
 typedef struct s_list2d
 {
 	double	x;
 	double	y;
 }					t_2d;
+
+typedef struct	s_player
+{
+	t_2d	position;
+	t_2d	look;
+}			t_player;
 
 /*DISPLAY*/
 void	print_cub3d(double **h);
@@ -79,7 +79,7 @@ double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
 double	ray_casting2(double angle, char **map, t_2d player, int mapx, int mapy);
 
 /*CALCULUS*/
-double	**calcul(t_2d player, char **map, int mapx, int mapy);
+double	**calcul(t_2d player, char **map, int mapx, int mapy, double look);
 void	draw_x(int x, int height, int clr, mlx_image_t	*img);
 double	height(double wall_distance);
 t_2d	map_to_coord(int x, int y, int mode);

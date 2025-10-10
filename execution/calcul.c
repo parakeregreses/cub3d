@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:22:58 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/08 16:30:13 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/10 17:35:47 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@ double	**calcul2(t_2d player, char **map, int mapx, int mapy, double **h, int x)
 // // h[0][xscreen] = angle pour lequel xscreen
 // // h[1][xscreen] = hauteur percue du mur en xscreen
 
-double	**calcul(t_2d player, char **map, int mapx, int mapy)
+// look : l'angle vers lequel
+double	**calcul(t_2d player, char **map, int mapx, int mapy, double look)
 {
 	double	**h;
 	int		x;
@@ -30,16 +31,17 @@ double	**calcul(t_2d player, char **map, int mapx, int mapy)
 	h[0] = malloc(sizeof(double *) * WINDOWX);
 	h[1] = malloc(sizeof(double *) * WINDOWX);
 	x = 0;
-	h[0][0] = ft_rad(44);
+	h[0][0] = ft_rad(-45);
 	while (x < WINDOWX)
 	{
-		h[1][x] = height(ray_casting(h[0][x], map, player, mapx, mapy));
+		h[1][x] = height(ray_casting(h[0][x] + look, map, player, mapx, mapy));
 		h[1][x] = h[1][x] / cos(h[0][x]);
 		tangle = tan(h[0][x]);
 		x++;
-		h[0][x] = atan(tangle - (1 / screen_distance));
-		if (h[0][x] < 0)
-			return (calcul2(player, map, mapx, mapy, h, x));
+		h[0][x] = atan(tangle + (1 / screen_distance));
+		// if (h[0][x] > 0)
+		// 	return (h);
+			// return (calcul2(player, map, mapx, mapy, h, x));
 	}
 	return (h);
 }
