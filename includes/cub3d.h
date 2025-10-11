@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/10 11:26:33 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/11 07:46:28 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,6 +99,18 @@ typedef struct s_list2d
 	double	y;
 }					t_2d;
 
+typedef struct	s_player
+{
+	t_2d	position;
+	t_2d	look;
+}			t_player;
+
+typedef struct s_list2d
+{
+	double	x;
+	double	y;
+}					t_2d;
+
 typedef struct s_player
 {
 	t_2d	position;
@@ -156,7 +168,7 @@ double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
 double	ray_casting2(double angle, char **map, t_2d player, int mapx, int mapy);
 
 /*CALCULUS*/
-double	**calcul(t_2d player, char **map, int mapx, int mapy);
+double	**calcul(t_2d player, char **map, int mapx, int mapy, double look);
 void	draw_x(int x, int height, int clr, mlx_image_t	*img);
 double	height(double wall_distance);
 t_2d	map_to_coord(int x, int y, int mode);

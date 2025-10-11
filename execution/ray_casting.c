@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:04:54 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/08 16:35:10 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/10 17:53:44 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,13 @@ double	ft_min(double n1, double n2)
 	return (n2);
 }
 
+//prblm de signes
 double	ray_casting_horizontal(double angle, char **map, t_2d player, int mapx, int mapy)
 {
 	t_2d	ray;
 	t_2d	map_coord;
 
-	ray.y = player.y - (wall_size) / 2;
+	ray.y = player.y - (wall_size) / 2; // a modifier si le joueur n'est pas au centre de sa case
 	ray.x = player.x - tan(angle) * (wall_size) / 2;
 	while (0 <= ray.x && ray.x <= mapx && 0 <= ray.y && ray.y <= mapy)
 	{
@@ -41,6 +42,7 @@ double	ray_casting_horizontal(double angle, char **map, t_2d player, int mapx, i
 	return (wall_distance(player, ray));
 }
 
+//prblm de signes
 double	ray_casting_vertical(double angle, char **map, t_2d player, int mapx, int mapy)
 {
 	t_2d	ray;
