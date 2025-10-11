@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/10 17:40:08 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/11 12:46:05 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,10 @@ int	main(void)
 	map[3] = ft_strdup("1111111");
 	map[4] = NULL;
 	player.position = map_to_coord(2, 5, 0);
-	player.look.x = 0;
-	player.look.y = 1;
-	printf("beta = %f\n", ft_deg(asin(player.look.y)));
-	h = calcul(player.position, map, 4 * (wall_size), 7 * (wall_size), asin(player.look.y) + ft_rad(90));
+	player.look.x = 1;
+	player.look.y = 0;
+	// printf("beta = %f\n", ft_deg(45));
+	h = calcul(player.position, map, 4, 7, ft_rad(0));
 	print_cub3d(h);
 	free_tab((void **) map);
 }
