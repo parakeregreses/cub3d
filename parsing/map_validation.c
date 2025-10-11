@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:22 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/10 11:28:26 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/11 12:17:40 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -162,7 +162,7 @@ static char	**collect_map_lines(int fd)
 
 	lines = malloc(sizeof(char *));
 	if (!lines)
-		exit_message_with_fd(ERR_INVALID_MAP, fd);
+		exit_message_with_fd(ERR_MALLOC_FAIL, fd);
 	lines[0] = NULL;
 	started = 0;
 	line = get_next_line(fd);
@@ -246,7 +246,7 @@ static void	fill_grid_rows(char **grid, char **lines,
 		{
 			free_partial_grid(grid, i);
 			free_tab((void **)lines);
-			exit_message_with_fd(ERR_INVALID_MAP, fd);
+			exit_message_with_fd(ERR_MALLOC_FAIL, fd);
 		}
 		i++;
 	}
@@ -359,7 +359,8 @@ static void	explore_neighbors(t_bfs_data *data, char **grid,
 	}
 }
 
-static void	verify_all_connected(t_bfs_data *data, char **grid, unsigned char *visited)
+static void	verify_all_connected(t_bfs_data *data, char **grid,
+	unsigned char *visited)
 {
 	size_t	y;
 	size_t	x;
@@ -385,20 +386,20 @@ static t_bfs_data	*init_bfs(char **grid, size_t width, size_t height, int fd)
 
 	data = malloc(sizeof(t_bfs_data));
 	if (!data)
-		abort_with_grid_error(grid, ERR_COULDNT_ALLOC, fd);
+		abort_with_grid_error(grid, ERR_MALLOC_FAIL, fd);
 	total = width * height;
 	data->visited = ft_calloc(total, sizeof(unsigned char));
 	if (!data->visited)
 	{
 		free(data);
-		abort_with_grid_error(grid, ERR_COULDNT_ALLOC, fd);
+		abort_with_grid_error(grid, ERR_MALLOC_FAIL, fd);
 	}
 	data->queue = malloc(sizeof(t_queue_node) * total);
 	if (!data->queue)
 	{
 		free(data->visited);
 		free(data);
-		abort_with_grid_error(grid, ERR_COULDNT_ALLOC, fd);
+		abort_with_grid_error(grid, ERR_MALLOC_FAIL, fd);
 	}
 	data->head = 0;
 	data->tail = 0;

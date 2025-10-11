@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/11 07:46:28 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/11 12:19:14 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ enum e_error
 	ERR_EA_PATH,
 	ERR_F_COLOR,
 	ERR_C_COLOR,
-	ERR_COULDNT_ALLOC,
+	ERR_MALLOC_FAIL,
 	ERR_DUPLICATE_TOKEN,
 	ERR_MISSING_TOKEN,
 	ERR_INVALID_MAP_CHAR,
@@ -92,18 +92,6 @@ typedef struct s_data
 	int		mapx;
 	int		mapy;
 }				t_data;
-
-typedef struct s_list2d
-{
-	double	x;
-	double	y;
-}					t_2d;
-
-typedef struct	s_player
-{
-	t_2d	position;
-	t_2d	look;
-}			t_player;
 
 typedef struct s_list2d
 {

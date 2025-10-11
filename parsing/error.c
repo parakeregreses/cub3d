@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:00 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/10 11:26:33 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/11 12:20:59 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static const char	*get_error_message(enum e_error error)
 	[ERR_EA_PATH] = "EA texture definition missing path",
 	[ERR_F_COLOR] = "Invalid floor color definition",
 	[ERR_C_COLOR] = "Invalid ceiling color definition",
-	[ERR_COULDNT_ALLOC] = "Memory allocation failed",
+	[ERR_MALLOC_FAIL] = "Memory allocation failed",
 	[ERR_DUPLICATE_TOKEN] = "Duplicate element definitions found in map file",
 	[ERR_MISSING_TOKEN] = "Missing elements (NO, SO, WE, EA, F, C)",
 	[ERR_INVALID_MAP_CHAR] = "Invalid character in map layout",
@@ -55,11 +55,11 @@ void	exit_message_with_fd(enum e_error error, int fd)
 {
 	const char	*message;
 
+	if (fd > 2)
+		close(fd);
 	message = get_error_message(error);
 	write(2, "Error\n", 6);
 	ft_putstr_fd((char *)message, 2);
 	write(2, "\n", 1);
-	if (fd > 2)
-		close(fd);
 	exit(1);
 }
