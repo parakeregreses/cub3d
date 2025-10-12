@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:22:58 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/11 13:26:41 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/12 13:16:22 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ double	**calcul(t_2d player, char **map, int mapx, int mapy, double look)
 	{
 		// if (x != 0)
 		// 	x = WINDOWX - 1;
-		printf("\n\n\n\n");
+		printf("\n\n\n\nx = %d\n", x);
 		h[1][x] = height(ray_casting(h[0][x] + look, map, player, mapx, mapy));
 		h[1][x] = h[1][x] / cos(h[0][x]);
 		tangle = tan(h[0][x]);

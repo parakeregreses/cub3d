@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/11 12:46:05 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/12 13:24:54 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,38 @@ int	main(void)
 	player.look.x = 1;
 	player.look.y = 0;
 	// printf("beta = %f\n", ft_deg(45));
-	h = calcul(player.position, map, 4, 7, ft_rad(0));
-	print_cub3d(h);
+	// h = calcul(player.position, map, 4, 7, ft_rad(190));
+	void		*id;
+	mlx_image_t	*img;
+	int			i;
+	double		angle;
+
+	id = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
+	if (id == NULL)
+	{
+		printf("Error\nid = NULL\n");
+		exit(EXIT_FAILURE);
+	}
+	// img = mlx_new_image(id, WINDOWX, WINDOWY);
+	// mlx_image_to_window(id, img, 0, 0);
+	angle = 0;
+	while (angle < 180)
+	{
+		img = mlx_new_image(id, WINDOWX, WINDOWY);
+		mlx_image_to_window(id, img, 0, 0);
+		h = calcul(player.position, map, 4, 7, ft_rad(angle));
+		i = 0;
+		while (i < WINDOWX)
+		{
+			draw_x(i, h[1][i], 0xffff009d, img);
+			i++;
+		}
+		angle = angle + 10;
+		usleep(1000);
+	}
+	mlx_loop_hook(id, ft_hook, id);
+	mlx_loop(id);
+	mlx_terminate(id);
+
 	free_tab((void **) map);
 }
