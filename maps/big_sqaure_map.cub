@@ -1,11 +1,11 @@
 
 
-NO ./dada
+NO
 
-          ./blabla   
+ NO         ./blabla   
 
- ./path_to_the_north_texture
- ./path_to_the_south_texture
+ EA ./path_to_the_north_texture
+ EA ./path_to_the_south_texture
 
  ./path_to_the_west_texture
 

@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/11 12:19:14 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/12 08:17:33 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,6 +142,14 @@ struct s_rule
 	int				index;
 	int				fd;
 };
+
+typedef struct s_token_report
+{
+	const char	*missing[6];
+	const char	*duplicates[6];
+	size_t		missing_count;
+	size_t		duplicate_count;
+}	t_token_report;
 
 /*DISPLAY*/
 void	print_cub3d(double **h);
