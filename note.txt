@@ -1,5 +1,35 @@
 A faire : 
 - afficher texture sur les murs
+
 - la texture doit etre differente selon le cote du mur qu'on regarde (north west south east)
+
 - deplacement et regards
-- actuellemnt si l'utilisateur change la taille de la fenetre, l'image garde une taille fixe
+/**
+ * This function sets the key callback, which is called when a key is pressed
+ * on the keyboard. Useful for single keypress detection.
+ * 
+ * @param[in] mlx The MLX instance handle.
+ * @param[in] func The keypress callback function.
+ * @param[in] param An additional optional parameter.
+ */
+void mlx_key_hook(mlx_t* mlx, mlx_keyfunc func, void* param);
+
+- actuellemnt si l'utilisateur change la taille de la fenetre, l'image garde une taille fixe -> /**
+ * Callback function used to handle window resizing.
+ * 
+ * WARNING: The function is called every frame during which the window is being
+ * resized, be aware!
+ * 
+ * @param[in] width The new width of the window.
+ * @param[in] height The new height of the window. 
+ * @param[in] param Additional parameter to pass on to the function.
+ */
+typedef void (*mlx_resizefunc)(int32_t width, int32_t height, void* param);
+/**
+ * Gets the size of the specified monitor.
+ * 
+ * @param[in] index Normally 0, in case of multiple windows, can be specified
+ * @param[in] width The width of the window.
+ * @param[in] height The height of the window.
+ */
+void mlx_get_monitor_size(int32_t index, int32_t* width, int32_t* height);

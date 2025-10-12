@@ -6,17 +6,26 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/12 13:24:54 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/12 14:23:18 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int	main(void)
+static mlx_image_t* img;
+static double		angle;
+
+
+void ft_printcub3d(void *param)
 {
+	double		**h;
 	char		**map;
 	t_player	player;
-	double		**h;
+	int			i;
+	// mlx_t		*mlx;
+
+	// mlx = param;
+	(void) param;
 
 	map = malloc(sizeof(char *) * 5);
 	map[0] = ft_strdup("1111111");
@@ -27,26 +36,9 @@ int	main(void)
 	player.position = map_to_coord(2, 5, 0);
 	player.look.x = 1;
 	player.look.y = 0;
-	// printf("beta = %f\n", ft_deg(45));
-	// h = calcul(player.position, map, 4, 7, ft_rad(190));
-	void		*id;
-	mlx_image_t	*img;
-	int			i;
-	double		angle;
-
-	id = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
-	if (id == NULL)
-	{
-		printf("Error\nid = NULL\n");
-		exit(EXIT_FAILURE);
-	}
-	// img = mlx_new_image(id, WINDOWX, WINDOWY);
-	// mlx_image_to_window(id, img, 0, 0);
-	angle = 0;
-	while (angle < 180)
-	{
-		img = mlx_new_image(id, WINDOWX, WINDOWY);
-		mlx_image_to_window(id, img, 0, 0);
+	i = 0;
+	// while (angle < 180)
+	// {
 		h = calcul(player.position, map, 4, 7, ft_rad(angle));
 		i = 0;
 		while (i < WINDOWX)
@@ -54,12 +46,42 @@ int	main(void)
 			draw_x(i, h[1][i], 0xffff009d, img);
 			i++;
 		}
-		angle = angle + 10;
+		angle = angle + 1;
 		usleep(1000);
-	}
-	mlx_loop_hook(id, ft_hook, id);
-	mlx_loop(id);
-	mlx_terminate(id);
+	// }
+	// free_tab((void **) map);
+}
 
-	free_tab((void **) map);
+int	main(void)
+{
+	mlx_t*		mlx;
+	// mlx_image_t	*img;
+
+	mlx = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
+	if (mlx == NULL)
+	{
+		printf("Error\nmlx = NULL\n");
+		exit(EXIT_FAILURE);
+	}
+	img = mlx_new_image(mlx, WINDOWX, WINDOWY);
+	if (img == NULL)
+	{
+		mlx_close_window(mlx);
+		printf("Error\nimg = NULL\n");
+		exit(EXIT_FAILURE);
+	}
+	if (mlx_image_to_window(mlx, img, 0, 0) == -1)
+	{
+		mlx_close_window(mlx);
+		printf("Error\ndisplay image\n");
+		exit(EXIT_FAILURE);
+	}
+
+	//
+	mlx_loop_hook(mlx, ft_printcub3d, mlx);
+	mlx_loop_hook(mlx, ft_hook, mlx);
+
+	//
+	mlx_loop(mlx);
+	mlx_terminate(mlx);
 }
