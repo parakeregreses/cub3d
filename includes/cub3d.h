@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/10 17:31:50 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/12 14:55:45 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,12 +63,19 @@ typedef struct s_list2d
 typedef struct	s_player
 {
 	t_2d	position;
-	t_2d	look;
+	double	angle;
 }			t_player;
+
+typedef struct	s_param
+{
+	char		**map;
+	t_player	player;
+	mlx_t		*mlx;
+}				t_param;
 
 /*DISPLAY*/
 void	print_cub3d(double **h);
-void	ft_hook(void *param);
+void	ft_hook_keys(void *param);
 
 /*IMAGE*/
 void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
@@ -76,7 +83,6 @@ void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
 /* RAY CASTING */
 t_2d	coord_to_map(t_2d coord);
 double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
-double	ray_casting2(double angle, char **map, t_2d player, int mapx, int mapy);
 
 /*CALCULUS*/
 double	**calcul(t_2d player, char **map, int mapx, int mapy, double look);
@@ -89,7 +95,5 @@ double	wall_distance(t_2d player, t_2d wall);
 /* UTILS */
 double	ft_rad(double angle);
 double	ft_deg(double angle);
-
-void	draw_wall(mlx_image_t *img);
 
 #endif

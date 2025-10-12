@@ -1,5 +1,5 @@
 SRCS = 	execution/main.c\
-		execution/print_cub3d.c\
+		execution/hooks.c\
 		execution/draw_x.c\
 		execution/perceived_height.c\
 		execution/color_pixel.c\
