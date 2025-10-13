@@ -6,13 +6,13 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/04 14:29:00 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/06/04 14:33:50 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/12 12:52:41 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_abs(int i)
+double	ft_abs(double i)
 {
 	if (i < 0)
 		i = -i;

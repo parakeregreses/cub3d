@@ -1,16 +1,15 @@
 
 
-NO
+NO ./textures/orange.png
 
- NO         ./blabla   
+ NO         ./textures/orange.png
 
- EA ./path_to_the_north_texture
- EA ./path_to_the_south_texture
+ EA ./textures/orange.png
+ EA dada
 
- ./path_to_the_west_texture
+ da
 
-
-F 220,100, 0
+F 220,100, 255
 
 
 C 225,30,0

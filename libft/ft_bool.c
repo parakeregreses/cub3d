@@ -6,17 +6,17 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 16:47:23 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/08/20 16:48:27 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/12 12:53:41 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_bool(int bool)
+int	ft_bool(int n)
 {
-	if (bool == 0)
-		bool = 1;
+	if (n == 0)
+		n = 1;
 	else
-		bool = 0;
-	return (bool);
+		n = 0;
+	return (n);
 }

@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:00 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/11 12:20:59 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/13 11:23:41 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,6 @@ static const char	*get_error_message(enum e_error error)
 	[ERR_F_COLOR] = "Invalid floor color definition",
 	[ERR_C_COLOR] = "Invalid ceiling color definition",
 	[ERR_MALLOC_FAIL] = "Memory allocation failed",
-	[ERR_DUPLICATE_TOKEN] = "Duplicate element definitions found in map file",
-	[ERR_MISSING_TOKEN] = "Missing elements (NO, SO, WE, EA, F, C)",
 	[ERR_INVALID_MAP_CHAR] = "Invalid character in map layout",
 	[ERR_MAP_NOT_CLOSED] = "Map must be closed by walls",
 	[ERR_PLAYER_MISSING] = "Player start position missing in map",
@@ -33,6 +31,7 @@ static const char	*get_error_message(enum e_error error)
 	[ERR_FILE_OPEN] = "Could not open map file",
 	[ERR_NO_FILE_PROVIDED] = "No map file provided",
 	[ERR_BAD_EXTENSION] = "Wrong map file extension or not a valid file",
+	[ERR_TRAILING_CHAR] = "Found trailing character(s) at the end of the map"
 	};
 
 	if ((size_t)error >= ERR_COUNT || !messages[error])

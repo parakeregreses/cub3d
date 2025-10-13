@@ -6,9 +6,10 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/12 08:17:33 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/13 12:47:26 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 
 #ifndef CUB3D_H
@@ -51,6 +52,9 @@
 # define TOKEN_C  5
 # define TOKEN_COUNT 6
 
+# define MAX_WIDTH 5
+# define MAX_HEIGHT 5
+
 // ====== ENUM ====== //
 
 enum e_error
@@ -62,8 +66,6 @@ enum e_error
 	ERR_F_COLOR,
 	ERR_C_COLOR,
 	ERR_MALLOC_FAIL,
-	ERR_DUPLICATE_TOKEN,
-	ERR_MISSING_TOKEN,
 	ERR_INVALID_MAP_CHAR,
 	ERR_MAP_NOT_CLOSED,
 	ERR_PLAYER_MISSING,
@@ -73,8 +75,7 @@ enum e_error
 	ERR_FILE_OPEN,
 	ERR_NO_FILE_PROVIDED,
 	ERR_BAD_EXTENSION,
-	ERR_MLX_INIT,
-	ERR_MLX_WINDOW,
+	ERR_TRAILING_CHAR,
 	ERR_COUNT,
 };
 
@@ -102,8 +103,15 @@ typedef struct s_list2d
 typedef struct s_player
 {
 	t_2d	position;
-	t_2d	look;
+	double	angle;
 }			t_player;
+
+typedef struct	s_param
+{
+	char		**map;
+	t_player	player;
+	mlx_t		*mlx;
+}				t_param;
 
 typedef struct s_queue_node
 {
@@ -153,7 +161,7 @@ typedef struct s_token_report
 
 /*DISPLAY*/
 void	print_cub3d(double **h);
-void	ft_hook(void *param);
+void	ft_hook_keys(void *param);
 
 /*IMAGE*/
 void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
@@ -161,7 +169,6 @@ void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
 /* RAY CASTING */
 t_2d	coord_to_map(t_2d coord);
 double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
-double	ray_casting2(double angle, char **map, t_2d player, int mapx, int mapy);
 
 /*CALCULUS*/
 double	**calcul(t_2d player, char **map, int mapx, int mapy, double look);
@@ -179,8 +186,8 @@ void	draw_wall(mlx_image_t *img);
 
 /* PARSING */
 int			check_valid_map_name(char *str);
-char		**check_valid_map(int fd, int *map_width, int *map_height);
-char		**ensure_valid_map(char *map_file, int *map_width, int *map_height);
+char		**check_valid_map(int fd, size_t *map_width, size_t *map_height);
+char		**ensure_valid_map(char *map_file, size_t *map_width, size_t *map_height);
 const char	*skip_space(const char *str);
 const char	*match_token(const char *line, const char *token);
 int			check_required_elements(const char *map_file);

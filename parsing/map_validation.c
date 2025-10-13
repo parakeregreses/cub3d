@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:22 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/11 12:17:40 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/13 13:01:24 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,7 @@ static char	**append_line_or_exit(char **map_lines, char *line, int fd)
 	{
 		free(line);
 		free_tab((void **)map_lines);
-		exit_message_with_fd(ERR_INVALID_MAP, fd);
+		exit_message_with_fd(ERR_MALLOC_FAIL, fd);
 	}
 	return (tmp);
 }
@@ -124,10 +124,28 @@ static void	validate_trailing_content(int fd, char **map_lines)
 		{
 			free(line);
 			free_tab((void **)map_lines);
-			exit_message_with_fd(ERR_INVALID_MAP, fd);
+			exit_message_with_fd(ERR_TRAILING_CHAR, fd);
 		}
 		free(line);
 		line = get_next_line(fd);
+	}
+}
+
+static void	check_max_width(char *line, int fd, char **lines)
+{
+	int	i;
+
+	i = 0;
+	while (line[i])
+	{
+		ft_printf("width: %d\n", i);
+		if (i > MAX_WIDTH)
+		{
+			free(line);
+			free_tab((void **)lines);
+			exit_message_with_fd(ERR_INVALID_MAP, fd);
+		}
+		i++;
 	}
 }
 
@@ -136,6 +154,7 @@ static int	process_map_line(int fd, char ***lines, char **line, int *started)
 	int	status;
 
 	status = handle_blank_line(*line, *started);
+	check_max_width(*line, fd, *lines);
 	if (status != 0)
 	{
 		if (status == -1)
@@ -149,7 +168,7 @@ static int	process_map_line(int fd, char ***lines, char **line, int *started)
 	trim_line_end(*line);
 	validate_line_characters(*line, fd);
 	*lines = append_line_or_exit(*lines, *line, fd);
-	*started = 1;
+	*started += 1;
 	*line = get_next_line(fd);
 	return (1);
 }
@@ -170,8 +189,11 @@ static char	**collect_map_lines(int fd)
 	{
 		if (!process_map_line(fd, &lines, &line, &started))
 			break ;
+		ft_printf("%d\n", started);
+		if (started > MAX_HEIGHT)
+			exit_message_with_fd(ERR_INVALID_MAP, fd);
 	}
-	if (!started)
+	if (started == 0)
 	{
 		free_tab((void **)lines);
 		exit_message_with_fd(ERR_INVALID_MAP, fd);
@@ -228,7 +250,7 @@ static char	**alloc_grid_or_exit(char **lines, size_t height, int fd)
 	if (!grid)
 	{
 		free_tab((void **)lines);
-		exit_message_with_fd(ERR_INVALID_MAP, fd);
+		exit_message_with_fd(ERR_MALLOC_FAIL, fd);
 	}
 	return (grid);
 }
@@ -450,7 +472,7 @@ int	check_valid_map_name(char *str)
 }
 
 
-char	**check_valid_map(int fd, int *map_width, int *map_height)
+char	**check_valid_map(int fd, size_t *map_width, size_t *map_height)
 {
 	t_map_size	size;
 	char		**map_lines;

@@ -6,19 +6,65 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:11:04 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/10 10:14:07 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/13 13:08:52 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 #include <stdio.h>
 
+static int	is_texture_whitespace(char c)
+{
+	return (c == ' ' || c == '\t' || c == '\n' || c == '\r');
+}
+
+static char	*dup_trim_texture(const char *payload, int fd)
+{
+	const char	*start;
+	const char	*end;
+	size_t		len;
+	char		*trimmed;
+
+	start = skip_space(payload);
+	end = start + ft_strlen(start);
+	while (end > start && is_texture_whitespace(*(end - 1)))
+		end--;
+	len = (size_t)(end - start);
+	trimmed = ft_substr(start, 0, len);
+	if (!trimmed)
+		exit_message_with_fd(ERR_MALLOC_FAIL, fd);
+	return (trimmed);
+}
+
+static void	check_texture_path(const char *path, int fd)
+{
+	int	texture_fd;
+
+	texture_fd = open(path, O_RDONLY);
+	if (texture_fd < 0)
+	{
+		write(1, "Error\n", 6);
+		perror(path);
+		close(fd);
+		exit(1);
+	}
+	close(texture_fd);
+}
+
 static void	validate_texture_payload(const char *payload, enum e_error error, int fd)
 {
+	char	*path;
+
 	if (!payload)
 		exit_message_with_fd(error, fd);
-	if (payload[0] == '\0' || payload[0] == '\n')
+	path = dup_trim_texture(payload, fd);
+	if (path[0] == '\0')
+	{
+		free(path);
 		exit_message_with_fd(error, fd);
+	}
+	check_texture_path(path, fd);
+	free(path);
 }
 
 static const char	*parse_rgb_component(const char *cursor, enum e_error error, int fd)

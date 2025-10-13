@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/14 17:08:14 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/12 07:59:48 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/13 07:41:23 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ enum e_booleen
 /* numbers */
 int			ft_atoi(const char *nptr);
 char		*ft_itoa(int n);
-int			ft_abs(int i);
+double		ft_abs(double i);
 int			ft_bool(int n);
 
 /* characters */
@@ -137,22 +137,5 @@ int			ft_print_int(int nb);
 int			ft_print_udec(unsigned int nb);
 int			ft_print_lowhex(unsigned int nb);
 int			ft_print_uphex(unsigned int nb);
-char		*get_next_line(int fd);
-int			ft_abs(int i);
-int			tab_size(char **tab);
-char		**append_tabs_and_free(char **tab1, char **tab2);
-char		**add_line_in_tab(char **tab, char *line);
-char		**cut_tab_head(char **tab, int n);
-char		**cut_tab_tail(char **tab, int n);
-char		**delete_line_in_tab(char **old_tab, int i);
-t_segment	find_segment(char *str, char c);
-int			is_x_char_in_str(char *str, char c, int x);
-int			ft_iswhitespace(char c);
-int			does_char_end_line(char *line, char c);
-char		**replace_line(char **tab, char *line, int i);
-int			ft_strrchri(const char *s, int c);
-int			ft_strchri(const char *s, int c);
-char		*ft_firstword(char *str, char c);
-int			does_char_start_line(char *line, char c);
 
 #endif
