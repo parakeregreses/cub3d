@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:22:58 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/12 15:00:30 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/13 10:49:50 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ double	**calcul(t_2d player, char **map, int mapx, int mapy, double look)
 	h[0] = malloc(sizeof(double *) * WINDOWX);
 	h[1] = malloc(sizeof(double *) * WINDOWX);
 	x = 0;
+	// h[0][0] = ft_rad(0);
 	h[0][0] = ft_rad(-45);
 	while (x < WINDOWX)
 	{
