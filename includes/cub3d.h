@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/12 14:55:45 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/13 11:02:04 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
 
 /* RAY CASTING */
 t_2d	coord_to_map(t_2d coord);
+t_2d	coord_to_map2(double x, double y);
 double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
 
 /*CALCULUS*/
