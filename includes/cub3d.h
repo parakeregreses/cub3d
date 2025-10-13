@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/13 13:11:46 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/13 17:37:11 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,7 @@ void	ft_hook_keys(void *param);
 
 /*IMAGE*/
 void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
+void	texture(mlx_t *mlx, int x, int y);
 
 /* RAY CASTING */
 t_2d	coord_to_map(t_2d coord);

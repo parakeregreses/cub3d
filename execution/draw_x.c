@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 09:38:31 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/13 13:15:08 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/13 17:39:26 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,6 @@
 
 // draw the wall on the x coordinate of the screen,
 // with the height of the wall known
-
-
-void	texture(mlx_t *mlx, int x, int y)
-{
-	mlx_texture_t	*texture;
-	mlx_image_t		*img;
-
-	texture = mlx_load_png("./text/wolftex/pics/mossy.png");
-	// if (!texture)
-    //     error();
-	img = mlx_texture_to_image(mlx, texture);
-	// if (!img)
-    //     error();
-	if (mlx_image_to_window(mlx, img, x, y) < 0)
-        // error();
-		return ;
-}
 		
 void	draw_x(int x, int height, int clr, mlx_image_t *img, mlx_t *mlx)
 {
@@ -46,13 +29,14 @@ void	draw_x(int x, int height, int clr, mlx_image_t *img, mlx_t *mlx)
 			colorpixel(img, x, y, 0xffdabe93);
 			y++;
 		}
-		while (y < ((WINDOWY - height) / 2) + height)
-		{
+		// while (y < ((WINDOWY - height) / 2) + height)
+		// {
 			texture(mlx, x, y);
+			y = y + 50;
 			// printf("y = %d\n", y);
 			// colorpixel(img, x, y, clr);
-			y++;
-		}
+			// y++;
+		// }
 		while (y < WINDOWY)
 		{
 			colorpixel(img, x, y, 0xffabf8a3);

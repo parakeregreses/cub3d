@@ -9,6 +9,9 @@ SRCS = 	execution/main.c\
 		execution/coord_to_map.c\
 		execution/calcul.c\
 		execution/ray_casting.c\
+		execution/texture.c\
+
+# SRCS = execution/texture.c 
 
 OBJS = $(SRCS:.c=.o)
 
