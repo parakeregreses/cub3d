@@ -27,7 +27,7 @@ CC = cc
 
 FLAGS = -Wall -Wextra -Werror -I$(INCLUDE)
 
-ADDFLAGS =  -ldl -lglfw -pthread -lm
+ADDFLAGS =  -ldl -lglfw -pthread -lm -DEBUG=1
 
 all : $(NAME)
 

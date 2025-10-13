@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/13 11:26:31 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/13 13:11:46 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,7 @@ typedef struct	s_param
 	mlx_t		*mlx;
 	double		**h;
 	double		inv_distance;
+	mlx_image_t	*img;
 }				t_param;
 
 /*DISPLAY*/
@@ -88,7 +89,7 @@ double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
 
 /*CALCULUS*/
 double	**calcul(t_2d player, char **map, int mapx, int mapy, double look, double inv_distance, double **h);
-void	draw_x(int x, int height, int clr, mlx_image_t	*img);
+void	draw_x(int x, int height, int clr, mlx_image_t	*img, mlx_t *mlx);
 double	height(double wall_distance);
 t_2d	map_to_coord(int x, int y, int mode);
 double	wall_distance(t_2d player, t_2d wall);

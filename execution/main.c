@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/13 11:53:40 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/13 13:11:24 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	ft_printcub3d(void *param1)
 	i = 0;
 	while (i < WINDOWX)
 	{
-		draw_x(i, h[1][i], 0xffff009d, img);
+		draw_x(i, h[1][i], 0xffff009d, param->img, param->mlx);
 		i++;
 	}
 }
@@ -59,7 +59,6 @@ double	**alloc_h(void)
 
 int	main(void)
 {
-	mlx_image_t	*img;
 	t_param		param;
 	double		inv_distance;
 	double		**h;
@@ -83,15 +82,15 @@ int	main(void)
 		free_tab((void **) h);
 		exit(EXIT_FAILURE);
 	}
-	img = mlx_new_image(param.mlx, WINDOWX, WINDOWY);
-	if (img == NULL)
+	param.img = mlx_new_image(param.mlx, WINDOWX, WINDOWY);
+	if (param.img == NULL)
 	{
 		mlx_close_window(param.mlx);
 		printf("Error\nimg = NULL\n");
 		free_tab((void **) h);
 		exit(EXIT_FAILURE);
 	}
-	if (mlx_image_to_window(param.mlx, img, 0, 0) == -1)
+	if (mlx_image_to_window(param.mlx, param.img, 0, 0) == -1)
 	{
 		mlx_close_window(param.mlx);
 		printf("Error\ndisplay image\n");
