@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/13 11:02:04 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/13 11:26:31 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@
 # define FRONT 3
 
 # define wall_size WINDOWX/2
-# define OMEGA 90
+# define OMEGA M_PI/2
 // # define screen_distance WINDOWX/(2 * tan(ft_rad(OMEGA/2)))
 // # define screen_distance 100
 # define M_PI	3.14159265358979323846
@@ -71,10 +71,11 @@ typedef struct	s_param
 	char		**map;
 	t_player	player;
 	mlx_t		*mlx;
+	double		**h;
+	double		inv_distance;
 }				t_param;
 
 /*DISPLAY*/
-void	print_cub3d(double **h);
 void	ft_hook_keys(void *param);
 
 /*IMAGE*/
@@ -86,7 +87,7 @@ t_2d	coord_to_map2(double x, double y);
 double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
 
 /*CALCULUS*/
-double	**calcul(t_2d player, char **map, int mapx, int mapy, double look);
+double	**calcul(t_2d player, char **map, int mapx, int mapy, double look, double inv_distance, double **h);
 void	draw_x(int x, int height, int clr, mlx_image_t	*img);
 double	height(double wall_distance);
 t_2d	map_to_coord(int x, int y, int mode);

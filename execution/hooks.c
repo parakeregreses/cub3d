@@ -6,16 +6,19 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:29:36 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/13 11:11:27 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/13 11:48:47 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+void	ft_hook_moves2(t_param *param, double increasex, double increasey);
+void	ft_hook_moves(t_param *param);
+
 int	is_wall(double x, double y, char **map)
 {
-	t_2d coord;
-	
+	t_2d	coord;
+
 	coord = coord_to_map2(x, y);
 	if (map[(int) coord.x][(int) coord.y] == '1')
 	{
@@ -28,8 +31,6 @@ int	is_wall(double x, double y, char **map)
 void	ft_hook_keys(void *param1)
 {
 	t_param	*param;
-	double	increasey;
-	double	increasex;
 
 	param = (t_param *) param1;
 	if (mlx_is_key_down(param->mlx, MLX_KEY_ESCAPE) == TRUE)
@@ -38,6 +39,14 @@ void	ft_hook_keys(void *param1)
 		param->player.angle = param->player.angle - 1;
 	if (mlx_is_key_down(param->mlx, MLX_KEY_RIGHT) == TRUE)
 		param->player.angle = param->player.angle + 1;
+	ft_hook_moves(param);
+}
+
+void	ft_hook_moves(t_param *param)
+{
+	double	increasey;
+	double	increasex;
+
 	if (mlx_is_key_down(param->mlx, MLX_KEY_W) == TRUE)
 	{
 		increasex = -sin(ft_rad(param->player.angle)) * 10;
@@ -58,6 +67,11 @@ void	ft_hook_keys(void *param1)
 			param->player.position.y = param->player.position.y + increasey;
 		}
 	}
+	ft_hook_moves2(param, increasex, increasex);
+}
+
+void	ft_hook_moves2(t_param *param, double increasex, double increasey)
+{
 	if (mlx_is_key_down(param->mlx, MLX_KEY_A) == TRUE)
 	{
 		increasex = sin(ft_rad(90 - param->player.angle)) * 10;
