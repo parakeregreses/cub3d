@@ -4,15 +4,7 @@ A faire :
 - la texture doit etre differente selon le cote du mur qu'on regarde (north west south east)
 
 - deplacement et regards
-/**
- * This function sets the key callback, which is called when a key is pressed
- * on the keyboard. Useful for single keypress detection.
- * 
- * @param[in] mlx The MLX instance handle.
- * @param[in] func The keypress callback function.
- * @param[in] param An additional optional parameter.
- */
-void mlx_key_hook(mlx_t* mlx, mlx_keyfunc func, void* param);
+il faut pas qu'on puisse sortir de la map !
 
 - actuellemnt si l'utilisateur change la taille de la fenetre, l'image garde une taille fixe -> /**
  * Callback function used to handle window resizing.

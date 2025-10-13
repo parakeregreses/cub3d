@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/12 15:43:59 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/13 09:56:50 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ void ft_printcub3d(void *param1)
 	i = 0;
 	h = calcul(param->player.position, param->map, 4, 7, ft_rad(param->player.angle));
 	i = 0;
+	printf("player pos = %f, %f et angle = %f\n", param->player.position.x, param->player.position.y, param->player.angle);
 	while (i < WINDOWX)
 	{
 		draw_x(i, h[1][i], 0xffff009d, img);
@@ -44,8 +45,8 @@ int	main(void)
 	param.map[4] = NULL;
 
 	param.player.position = map_to_coord(2, 5, 0);
-	param.player.position.x = param.player.position.x + 2;
-	param.player.angle = 0;
+	param.player.position.x = param.player.position.x;
+	param.player.angle = 180;
 	
 	param.mlx = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
 	if (param.mlx == NULL)
