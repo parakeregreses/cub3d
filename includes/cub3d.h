@@ -6,9 +6,10 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/14 10:36:29 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/14 11:18:53 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 
 
@@ -184,7 +185,7 @@ void	ft_hook_keys(void *param);
 
 /*IMAGE*/
 void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
-void	texture(mlx_t *mlx, int x, int y);
+int		texture(mlx_t *mlx, int x, int y);
 
 /* RAY CASTING */
 t_2d	coord_to_map(t_2d coord);
@@ -193,7 +194,7 @@ double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
 
 /*CALCULUS*/
 double	**calcul(t_2d player, char **map, int mapx, int mapy, double look, double inv_distance, double **h);
-void	draw_x(int x, int height, int clr, mlx_image_t	*img, mlx_t *mlx);
+void		draw_x(int x, int height, int clr, mlx_image_t	*img, mlx_t *mlx, int *is_texture);
 double	height(double wall_distance);
 t_2d	map_to_coord(int x, int y, int mode);
 double	wall_distance(t_2d player, t_2d wall);

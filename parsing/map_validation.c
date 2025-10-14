@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:22 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/14 09:57:02 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/14 11:40:10 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -218,6 +218,57 @@ static size_t	get_max_width(char **lines)
 	return (width);
 }
 
+static size_t	count_leading_padding(const char *line)
+{
+	size_t	i;
+
+	i = 0;
+	while (line[i] == ' ' || line[i] == '\t')
+		i++;
+	return (i);
+}
+
+static size_t	get_uniform_leading_padding(char **lines)
+{
+	size_t	min_padding;
+	size_t	current;
+	size_t	i;
+
+	min_padding = (size_t)-1;
+	i = 0;
+	while (lines[i])
+	{
+		current = count_leading_padding(lines[i]);
+		if (current < min_padding)
+			min_padding = current;
+		i++;
+	}
+	if (min_padding == (size_t)-1)
+		return (0);
+	return (min_padding);
+}
+
+static void	strip_uniform_leading_padding(char **lines)
+{
+	size_t	padding;
+	size_t	i;
+	size_t	len;
+
+	padding = get_uniform_leading_padding(lines);
+	if (padding == 0)
+		return ;
+	i = 0;
+	while (lines[i])
+	{
+		len = ft_strlen(lines[i]);
+		if (padding <= len)
+			ft_memmove(lines[i], lines[i] + padding, len - padding + 1);
+		else
+			ft_memmove(lines[i], lines[i] + len, 1);
+		i++;
+	}
+}
+
 static char	*dup_row_with_padding(char *src, const t_grid_params *params)
 {
 	char	*row;
@@ -279,6 +330,7 @@ static char	**create_padded_map(char **lines, t_map_size *size,
 	size_t			height;
 	size_t			width;
 
+	strip_uniform_leading_padding(lines);
 	height = tab_size(lines);
 	width = get_max_width(lines);
 	grid = alloc_grid_or_exit(lines, height, fd);

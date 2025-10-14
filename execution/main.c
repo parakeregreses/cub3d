@@ -6,9 +6,10 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 10:06:29 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/14 11:19:01 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 
 #include "cub3d.h"
@@ -71,16 +72,29 @@ void	ft_printcub3d(void *param1)
 {
 	double		**h;
 	int			i;
+	int			j;
 	t_param		*param;
+	// int			width;
+	int			is_texture;
+	mlx_texture_t	*texture;
 
 	param = (t_param *) param1;
 	i = 0;
 	h = calcul(param->player.position, param->map, 4, 7, ft_rad(param->player.angle), param->inv_distance, param->h);
 	i = 0;
+	j = 0;
+	is_texture = TRUE;
+	texture = mlx_load_png("./text/wolftex/pics/mossy.png");
 	while (i < WINDOWX)
 	{
-		draw_x(i, h[1][i], 0xffff009d, param->img, param->mlx);
+		draw_x(i, h[1][i], 0xffff009d, param->img, param->mlx, &is_texture);
 		i++;
+		j++;
+		if (j == (int) texture->width)
+		{
+			j = 0;
+			is_texture = TRUE;
+		}
 	}
 }
 
