@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/14 11:03:24 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/14 12:30:53 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
 
 /*CALCULUS*/
 double	**calcul(t_2d player, char **map, int mapx, int mapy, double look, double inv_distance, double **h);
-void		draw_x(int x, int height, int clr, mlx_image_t	*img, mlx_t *mlx, int *is_texture);
+void		draw_x(int x, int height, int clr, mlx_image_t	*img, mlx_t *mlx, t_2d text_pos, mlx_texture_t *texture);
 double	height(double wall_distance);
 t_2d	map_to_coord(int x, int y, int mode);
 double	wall_distance(t_2d player, t_2d wall);

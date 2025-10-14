@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 11:03:10 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/14 12:36:34 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,29 +16,23 @@ void	ft_printcub3d(void *param1)
 {
 	double		**h;
 	int			i;
-	int			j;
 	t_param		*param;
-	// int			width;
-	int			is_texture;
 	mlx_texture_t	*texture;
+	t_2d		text_pos;
 
+	text_pos.x = 1;
+	text_pos.y = 1;
 	param = (t_param *) param1;
 	i = 0;
 	h = calcul(param->player.position, param->map, 4, 7, ft_rad(param->player.angle), param->inv_distance, param->h);
-	i = 0;
-	j = 0;
-	is_texture = TRUE;
 	texture = mlx_load_png("./text/wolftex/pics/mossy.png");
 	while (i < WINDOWX)
 	{
-		draw_x(i, h[1][i], 0xffff009d, param->img, param->mlx, &is_texture);
+		draw_x(i, h[1][i], 0xffff009d, param->img, param->mlx, text_pos, texture);
+		text_pos.x++;
 		i++;
-		j++;
-		if (j == (int) texture->width)
-		{
-			j = 0;
-			is_texture = TRUE;
-		}
+		if (text_pos.x == texture->width)
+			text_pos.x = 1;
 	}
 }
 
