@@ -6,13 +6,13 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 17:29:51 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/13 17:38:42 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/14 10:45:44 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	texture(mlx_t *mlx, int x, int y)
+int	texture(mlx_t *mlx, int x, int y)
 {
 	mlx_texture_t	*texture;
 	mlx_image_t		*img;
@@ -24,9 +24,10 @@ void	texture(mlx_t *mlx, int x, int y)
 	// if (!img)
     //     error();
 	mlx_image_to_window(mlx, img, x, y);
-	// if (mlx_image_to_window(mlx, img, x, y) < 0)
-    //     // error();
-		return ;
+	return ((int) texture->height);
+	// // if (mlx_image_to_window(mlx, img, x, y) < 0)
+    // //     // error();
+	// 	return ;
 }
 
 // int	main(void)
