@@ -10,6 +10,7 @@ SRCS = 	execution/draw_x.c\
 		execution/texture.c\
 		execution/main.c\
 		execution/hooks.c\
+		execution/printcub3d.c\
 
 # SRCS = execution/texture.c 
 

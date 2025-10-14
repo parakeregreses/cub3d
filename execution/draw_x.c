@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 09:38:31 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 12:39:40 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/14 16:05:58 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,13 @@
 void	draw_x(int x, int height, int clr, mlx_image_t *img, mlx_t *mlx, t_2d text_pos, mlx_texture_t *texture)
 {
 	int	y;
-
+	int	ratio;
 	(void) mlx;
 	(void) clr;
 
 	y = 0;
+	text_pos.y = 1;
+	ratio = height / (texture->height);
 	while (y < WINDOWY)
 	{
 		while (y < (WINDOWY - height) / 2)
@@ -32,17 +34,15 @@ void	draw_x(int x, int height, int clr, mlx_image_t *img, mlx_t *mlx, t_2d text_
 		}
 		while (y < ((WINDOWY - height) / 2) + height)
 		{
-			// texture = mlx_load_png("./text/wolftex/pics/purplestone.png");
-			// img2 = mlx_texture_to_image(mlx, texture);
-			// mlx_image_to_window(mlx, img2, x, y);
-			// y = y + texture->height;
-			// *is_texture = FALSE;
-			// printf("y = %d\n", y);
+			// colorpixel(img, x, y, clr);
 			if (x > 0 && x < WINDOWX && y > 0 && y < WINDOWY && text_pos.x > 1 && text_pos.x < texture->width && text_pos.y > 1 && text_pos.y < texture->height)
 				((unsigned int *) img->pixels)[(int)x + (int)y * (int)WINDOWX] = ((unsigned int *) texture->pixels)[(int)text_pos.x + (int)text_pos.y * (int)texture->width];
-			//  = texture->pixels
-			// colorpixel(img, x, y, clr);
 			y++;
+			// if (y == ratio)
+			// {
+			// 	ratio = ratio + ratio;
+			// 	text_pos.y++;
+			// }
 			text_pos.y++;
 			if (text_pos.y == texture->height)
 				text_pos.y = 1;
