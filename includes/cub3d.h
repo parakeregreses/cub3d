@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/14 10:02:56 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/14 10:36:29 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +117,7 @@ typedef struct s_player
 	double	angle;
 }			t_player;
 
-typedef struct	s_param
+typedef struct s_param
 {
 	char		**map;
 	t_player	player;
@@ -172,6 +172,12 @@ typedef struct s_token_report
 	size_t		missing_count;
 	size_t		duplicate_count;
 }	t_token_report;
+
+typedef struct s_error_map
+{
+	enum e_error	code;
+	const char		*message;
+}	t_error_map;
 
 /*DISPLAY*/
 void	ft_hook_keys(void *param);

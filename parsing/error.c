@@ -6,17 +6,11 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:00 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/14 08:50:39 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/14 10:36:15 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
-typedef struct s_error_map
-{
-	enum e_error	code;
-	const char		*message;
-}	t_error_map;
 
 static const t_error_map	*get_error_table(void)
 {
