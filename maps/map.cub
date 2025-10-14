@@ -1,9 +1,7 @@
-EA          ./blabla   
-
-     NO ./path_to_the_north_texture
-SO ./path_to_the_south_texture
-
-WE ./path_to_the_west_texture
+NO ./textures/orange.png
+SO ./textures/blue.png
+WE ./textures/pink.png
+EA ./textures/green.png
 
 
 F 220,100, 0

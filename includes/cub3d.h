@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/13 12:47:26 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/14 08:43:24 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,8 @@
 # define TOKEN_C  5
 # define TOKEN_COUNT 6
 
-# define MAX_WIDTH 5
-# define MAX_HEIGHT 5
+# define MAX_WIDTH 50
+# define MAX_HEIGHT 50
 
 // ====== ENUM ====== //
 
@@ -76,7 +76,18 @@ enum e_error
 	ERR_NO_FILE_PROVIDED,
 	ERR_BAD_EXTENSION,
 	ERR_TRAILING_CHAR,
+	ERR_MAX_WIDTH,
+	ERR_MAX_HEIGHT,
+	ERR_ELEMENT_ORDER,
 	ERR_COUNT,
+};
+
+enum e_line_kind
+{
+	LINE_KIND_BLANK,
+	LINE_KIND_TOKEN,
+	LINE_KIND_MAP,
+	LINE_KIND_UNKNOWN
 };
 
 // ====== STRUCTURES ====== //

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_casting.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:04:54 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/12 15:52:42 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/14 07:52:42 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ double	ray_casting_horizontal(double angle, char **map, t_2d player, int mapx, i
 
 	ray.y = player.y + y_sign * (wall_size) / 2; // a modifier si le joueur n'est pas au centre de sa case
 	ray.x = player.x + x_sign * ft_abs(tan(angle)) * (wall_size) / 2; //  + x_sign * 
-	printf("rayx = %f, rayy = %f\n", ray.x, ray.y);
+	//printf("rayx = %f, rayy = %f\n", ray.x, ray.y);
 	while (0 <= ray.x && ray.x <= mapx * (wall_size) && 0 <= ray.y && ray.y <= mapy * (wall_size))
 	{
 		map_coord = coord_to_map(ray);

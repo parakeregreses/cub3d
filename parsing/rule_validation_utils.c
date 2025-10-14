@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 08:30:58 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/12 08:17:08 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/14 08:48:12 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,9 +76,9 @@ void	ensure_required(const int seen[], const struct s_rule rules[],
 	if (fd > 2)
 		close(fd);
 	write(2, "Error\n", 6);
-	print_token_list("Missing identifier(s): ",
+	print_token_list("Missing element(s): ",
 		report.missing, report.missing_count);
-	print_token_list("Duplicate identifier(s): ",
+	print_token_list("Duplicate element(s): ",
 		report.duplicates, report.duplicate_count);
 	exit(1);
 }
