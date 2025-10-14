@@ -9,11 +9,14 @@ SRCS = 	execution/main.c\
 		execution/coord_to_map.c\
 		execution/calcul.c\
 		execution/ray_casting.c\
+		execution/texture.c\
 		parsing/error.c\
 		parsing/map_validation.c\
 		parsing/rule_validation.c\
 		parsing/rule_validation_utils.c\
 		parsing/token_utils.c\
+
+# SRCS = execution/texture.c 
 
 SRCDIRS = execution parsing
 OBJDIR = obj
@@ -38,7 +41,7 @@ CC = cc
 
 FLAGS = -Wall -Wextra -Werror -I$(INCLUDE)
 
-ADDFLAGS =  -ldl -lglfw -pthread -lm
+ADDFLAGS =  -ldl -lglfw -pthread -lm -DEBUG=1
 
 all : $(NAME)
 

@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/14 08:43:24 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/14 10:02:56 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@
 # define FRONT 3
 
 # define wall_size WINDOWX/2
-# define OMEGA 90
+# define OMEGA M_PI/2
 // # define screen_distance WINDOWX/(2 * tan(ft_rad(OMEGA/2)))
 // # define screen_distance 100
 # ifndef M_PI
@@ -122,6 +122,9 @@ typedef struct	s_param
 	char		**map;
 	t_player	player;
 	mlx_t		*mlx;
+	double		**h;
+	double		inv_distance;
+	mlx_image_t	*img;
 }				t_param;
 
 typedef struct s_queue_node
@@ -171,19 +174,20 @@ typedef struct s_token_report
 }	t_token_report;
 
 /*DISPLAY*/
-void	print_cub3d(double **h);
 void	ft_hook_keys(void *param);
 
 /*IMAGE*/
 void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
+void	texture(mlx_t *mlx, int x, int y);
 
 /* RAY CASTING */
 t_2d	coord_to_map(t_2d coord);
+t_2d	coord_to_map2(double x, double y);
 double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy);
 
 /*CALCULUS*/
-double	**calcul(t_2d player, char **map, int mapx, int mapy, double look);
-void	draw_x(int x, int height, int clr, mlx_image_t	*img);
+double	**calcul(t_2d player, char **map, int mapx, int mapy, double look, double inv_distance, double **h);
+void	draw_x(int x, int height, int clr, mlx_image_t	*img, mlx_t *mlx);
 double	height(double wall_distance);
 t_2d	map_to_coord(int x, int y, int mode);
 double	wall_distance(t_2d player, t_2d wall);
