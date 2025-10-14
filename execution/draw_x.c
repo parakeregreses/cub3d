@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 09:38:31 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 16:05:58 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/14 17:49:25 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,16 +34,17 @@ void	draw_x(int x, int height, int clr, mlx_image_t *img, mlx_t *mlx, t_2d text_
 		}
 		while (y < ((WINDOWY - height) / 2) + height)
 		{
+			printf("y = %f\n", text_pos.y);
 			// colorpixel(img, x, y, clr);
 			if (x > 0 && x < WINDOWX && y > 0 && y < WINDOWY && text_pos.x > 1 && text_pos.x < texture->width && text_pos.y > 1 && text_pos.y < texture->height)
 				((unsigned int *) img->pixels)[(int)x + (int)y * (int)WINDOWX] = ((unsigned int *) texture->pixels)[(int)text_pos.x + (int)text_pos.y * (int)texture->width];
 			y++;
-			// if (y == ratio)
-			// {
-			// 	ratio = ratio + ratio;
-			// 	text_pos.y++;
-			// }
-			text_pos.y++;
+			if (y == ratio)
+			{
+				ratio = ratio + ratio;
+				text_pos.y++;
+			}
+			// text_pos.y++;
 			if (text_pos.y == texture->height)
 				text_pos.y = 1;
 		}

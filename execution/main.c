@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 15:57:08 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/14 16:10:23 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int	main(void)
 	param.map[3] = ft_strdup("1111111");
 	param.map[4] = NULL;
 	param.player.position = map_to_coord(2, 5, 0);
-	param.player.angle = 180;
+	param.player.angle = 90;
 	param.inv_distance = inv_distance;
 	param.h = h;
 	param.mlx = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
