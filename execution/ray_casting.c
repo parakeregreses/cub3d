@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:04:54 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 10:02:48 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/15 07:50:03 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	ft_x_sign(double angle)
 	return (1);
 }
 
-double	ray_casting_horizontal(double angle, char **map, t_2d player, int mapx, int mapy)
+t_2d	ray_casting_horizontal(double angle, char **map, t_2d player, int mapx, int mapy)
 {
 	t_2d	ray;
 	t_2d	map_coord;
@@ -57,14 +57,14 @@ double	ray_casting_horizontal(double angle, char **map, t_2d player, int mapx, i
 		if (y_sign < 0 && map_coord.y >= 1)
 			map_coord.y = map_coord.y - 1;
 		if (map[(int) map_coord.x][(int) map_coord.y] == '1')
-			return (wall_distance(player, ray));
+			return (ray);
 		ray.y = ray.y + y_sign * (wall_size);
 		ray.x = ray.x + x_sign * ft_abs(tan(angle)) * (wall_size);
 	}
-	return (wall_distance(player, ray));
+	return (ray);
 }
 
-double	ray_casting_vertical(double angle, char **map, t_2d player, int mapx, int mapy)
+t_2d	ray_casting_vertical(double angle, char **map, t_2d player, int mapx, int mapy)
 {
 	t_2d	ray;
 	t_2d	map_coord;
@@ -86,14 +86,39 @@ double	ray_casting_vertical(double angle, char **map, t_2d player, int mapx, int
 		if (x_sign < 0 && map_coord.x >= 1 )
 			map_coord.x = map_coord.x - 1;
 		if (map[(int) map_coord.x][(int) map_coord.y] == '1')
-			return (wall_distance(player, ray));
+			return (ray);
 		ray.x = ray.x + x_sign * (wall_size);
 		ray.y = ray.y + y_sign * (wall_size) / ft_abs(tan(angle));
 	}
-	return (wall_distance(player, ray));
+	return (ray);
 }
 
-double	ray_casting(double angle, char **map, t_2d player, int mapx, int mapy)
+void	ray_casting(double ***h, double angle, char **map, t_2d player, int mapx, int mapy, int x)
 {
-	return (ft_min(ray_casting_horizontal(angle, map, player, mapx, mapy), ray_casting_vertical(angle, map, player, mapx, mapy)));
+	t_2d	horizontal_ray;
+	t_2d	vertical_ray;
+	double	horizontal_distance;
+	double	vertical_distance;
+
+	(void)h;
+	(void)x;
+	horizontal_ray = ray_casting_horizontal(angle, map, player, mapx, mapy);
+	vertical_ray = ray_casting_vertical(angle, map, player, mapx, mapy);
+	horizontal_distance = wall_distance(player, horizontal_ray);
+	vertical_distance = wall_distance(player, vertical_ray);
+	if (horizontal_distance < vertical_distance)
+	{
+		h[0][1][x] = height(horizontal_distance);
+		h[0][2][x] = horizontal_ray.x;
+		h[0][3][x] = horizontal_ray.y;
+		h[0][4][x] = (double) HORIZONTAL;
+	}
+	else
+	{
+		h[0][1][x] = height(vertical_distance);
+		h[0][2][x] = vertical_ray.x;
+		h[0][3][x] = vertical_ray.y;
+		h[0][4][x] = (double) VERTICAL;
+	}
+	// return (ft_min(ray_casting_horizontal(angle, map, player, mapx, mapy), ray_casting_vertical(angle, map, player, mapx, mapy)));
 }

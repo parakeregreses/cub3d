@@ -6,11 +6,9 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 11:19:01 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/15 07:49:54 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-
 
 #include "cub3d.h"
 
@@ -68,60 +66,34 @@ char	**ensure_valid_map(char *map_file, size_t *map_width, size_t *map_height)
 	return (map);
 }
 
-void	ft_printcub3d(void *param1)
-{
-	double		**h;
-	int			i;
-	int			j;
-	t_param		*param;
-	// int			width;
-	int			is_texture;
-	mlx_texture_t	*texture;
-
-	param = (t_param *) param1;
-	i = 0;
-	h = calcul(param->player.position, param->map, 4, 7, ft_rad(param->player.angle), param->inv_distance, param->h);
-	i = 0;
-	j = 0;
-	is_texture = TRUE;
-	texture = mlx_load_png("./text/wolftex/pics/mossy.png");
-	while (i < WINDOWX)
-	{
-		draw_x(i, h[1][i], 0xffff009d, param->img, param->mlx, &is_texture);
-		i++;
-		j++;
-		if (j == (int) texture->width)
-		{
-			j = 0;
-			is_texture = TRUE;
-		}
-	}
-}
+// on cree un tableau de double h
+// h[0][xscreen] = angle pour lequel xscreen
+// h[1][xscreen] = hauteur percue du mur en xscreen
+// h[2][xscreen] = x mur
+// h[3][xscreen] = y mur
+// h[4][xscreen] = horizontal ou vertical
 
 double	**alloc_h(void)
 {
 	double	**h;
+	int		i;
 
-	h = malloc(sizeof(double **) * 2);
+	h = malloc(sizeof(double **) * 6);
 	if (h == NULL)
 	{
 		write(2, "malloc error\n", 13);
 		exit(EXIT_FAILURE);
 	}
-	h[0] = malloc(sizeof(double *) * WINDOWX);
-	if (h[0] == NULL)
+	i = 0;
+	while (i < 5)
 	{
-		free(h);
-		write(2, "malloc error\n", 13);
-		exit(EXIT_FAILURE);
-	}
-	h[1] = malloc(sizeof(double *) * WINDOWX);
-	if (h[1] == NULL)
-	{
-		free(h[0]);
-		free(h);
-		write(2, "malloc error\n", 13);
-		exit(EXIT_FAILURE);
+		h[i] = malloc(sizeof(double *) * WINDOWX);
+		if (h[i++] == NULL)
+		{
+			free_tab((void **)h);
+			write(2, "malloc error\n", 13);
+			exit(EXIT_FAILURE);
+		}
 	}
 	return (h);
 }
@@ -150,7 +122,7 @@ int	main(int argc, char **argv)
 	param.map[3] = ft_strdup("1111111");
 	param.map[4] = NULL;
 	param.player.position = map_to_coord(2, 5, 0);
-	param.player.angle = 180;
+	param.player.angle = 90;
 	param.inv_distance = inv_distance;
 	param.h = h;
 	param.mlx = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
@@ -175,7 +147,7 @@ int	main(int argc, char **argv)
 		free_tab((void **) h);
 		exit(EXIT_FAILURE);
 	}
-	mlx_loop_hook(param.mlx, ft_printcub3d, &param);
+	mlx_loop_hook(param.mlx, printcub3d, &param);
 	mlx_loop_hook(param.mlx, ft_hook_keys, &param);
 	mlx_loop(param.mlx);
 	mlx_close_window(param.mlx);

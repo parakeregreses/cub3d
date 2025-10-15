@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:22:58 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 09:59:57 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/15 07:45:52 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ double	**calcul(t_2d player, char **map, int mapx, int mapy, double look, double
 	h[0][0] = -M_PI / 4;
 	while (x < WINDOWX)
 	{
-		h[1][x] = height(ray_casting(h[0][x] + look, map, player, mapx, mapy));
+		ray_casting(&h, h[0][x] + look, map, player, mapx, mapy, x);
 		h[1][x] = h[1][x] / cos(h[0][x]);
 		tangle = tan(h[0][x]);
 		x++;

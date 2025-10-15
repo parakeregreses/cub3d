@@ -1,8 +1,6 @@
-SRCS = 	execution/main.c\
-		execution/hooks.c\
-		execution/draw_x.c\
-		execution/perceived_height.c\
+SRCS = 	execution/draw_x.c\
 		execution/color_pixel.c\
+		execution/perceived_height.c\
 		execution/wall_distance.c\
 		execution/map_to_coord.c\
 		execution/ft_rad.c\
@@ -10,6 +8,9 @@ SRCS = 	execution/main.c\
 		execution/calcul.c\
 		execution/ray_casting.c\
 		execution/texture.c\
+		execution/main.c\
+		execution/hooks.c\
+		execution/printcub3d.c\
 		parsing/error.c\
 		parsing/map_validation.c\
 		parsing/rule_validation.c\
