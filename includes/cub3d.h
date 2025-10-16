@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/15 07:50:10 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/16 12:48:45 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,8 +54,8 @@
 # define TOKEN_C  5
 # define TOKEN_COUNT 6
 
-# define MAX_WIDTH 50
-# define MAX_HEIGHT 50
+# define MAP_MAX_WIDTH 50
+# define MAP_MAX_HEIGHT 50
 
 // ====== ENUM ====== //
 

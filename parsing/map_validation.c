@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:22 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/14 12:07:26 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/16 12:48:36 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,9 +131,18 @@ static void	validate_trailing_content(int fd, char **map_lines)
 	}
 }
 
+static void	exit_with_size_error(int fd, char ***lines, char **line,
+			enum e_error error)
+{
+	free(*line);
+	free_tab((void **)*lines);
+	exit_message_with_fd(error, fd);
+}
+
 static int	process_map_line(int fd, char ***lines, char **line, int *row_count)
 {
-	int	status;
+	int		status;
+	size_t	len;
 
 	status = handle_blank_line(*line, *row_count);
 	if (status != 0)
@@ -148,6 +157,11 @@ static int	process_map_line(int fd, char ***lines, char **line, int *row_count)
 	}
 	trim_line_end(*line);
 	validate_line_characters(*line, fd);
+	len = ft_strlen(*line);
+	if ((size_t)(*row_count + 1) > MAP_MAX_HEIGHT)
+		exit_with_size_error(fd, lines, line, ERR_MAX_HEIGHT);
+	if (len > MAP_MAX_WIDTH)
+		exit_with_size_error(fd, lines, line, ERR_MAX_WIDTH);
 	*lines = append_line_or_exit(*lines, *line, fd);
 	*row_count += 1;
 	*line = get_next_line(fd);
@@ -303,20 +317,6 @@ static void	fill_grid_rows(char **grid, char **lines,
 	}
 }
 
-static void	validate_map_size(char **lines, size_t height, size_t width, int fd)
-{
-	if (height > MAX_HEIGHT)
-	{
-		free_tab((void **)lines);
-		exit_message_with_fd(ERR_MAX_HEIGHT, fd);
-	}
-	if (width > MAX_WIDTH)
-	{
-		free_tab((void **)lines);
-		exit_message_with_fd(ERR_MAX_WIDTH, fd);
-	}
-}
-
 static char	**create_padded_map(char **lines, t_map_size *size,
 	int *player_count, int fd)
 {
@@ -328,7 +328,6 @@ static char	**create_padded_map(char **lines, t_map_size *size,
 	strip_uniform_leading_padding(lines);
 	height = tab_size(lines);
 	width = get_max_width(lines);
-	validate_map_size(lines, height, width, fd);
 	grid = alloc_grid_or_exit(lines, height, fd);
 	params.width = width;
 	params.player_count = player_count;
