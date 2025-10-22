@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 16:10:23 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/22 17:01:57 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,27 +19,15 @@
 // h[3][xscreen] = y mur
 // h[4][xscreen] = horizontal ou vertical
 
-double	**alloc_h(void)
+t_heights	*alloc_h(void)
 {
-	double	**h;
-	int		i;
+	t_heights	*h;
 
-	h = malloc(sizeof(double **) * 6);
+	h = malloc(sizeof(t_heights) * WINDOWX);
 	if (h == NULL)
 	{
 		write(2, "malloc error\n", 13);
 		exit(EXIT_FAILURE);
-	}
-	i = 0;
-	while (i < 5)
-	{
-		h[i] = malloc(sizeof(double *) * WINDOWX);
-		if (h[i++] == NULL)
-		{
-			free_tab((void **)h);
-			write(2, "malloc error\n", 13);
-			exit(EXIT_FAILURE);
-		}
 	}
 	return (h);
 }
@@ -48,7 +36,7 @@ int	main(void)
 {
 	t_param		param;
 	double		inv_distance;
-	double		**h;
+	t_heights	*h;
 
 	inv_distance = (2 * tan(OMEGA / 2)) / WINDOWX;
 	h = alloc_h();
@@ -89,5 +77,5 @@ int	main(void)
 	mlx_loop(param.mlx);
 	mlx_close_window(param.mlx);
 	mlx_terminate(param.mlx);
-	free_tab((void **) h);
+	free(h);
 }

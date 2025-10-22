@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:30:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 17:48:43 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/22 17:14:56 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,32 +14,45 @@
 
 void	printcub3d(void *param1)
 {
-	double		**h;
 	int			i;
 	t_param		*param;
 	mlx_texture_t	*texture;
 	t_2d		text_pos;
-	int	ratio;
+	// int	ratio;
 
 	text_pos.y = 1;
 	param = (t_param *) param1;
 	i = 0;
-	h = calcul(param->player.position, param->map, 4, 7, ft_rad(param->player.angle), param->inv_distance, param->h);
+	param->h = calcul(param->player.position, param->map, 4, 7, ft_rad(param->player.angle), param->inv_distance, param->h);
 	// texture = mlx_load_png("./pimpkin.png");
 	texture = mlx_load_png("./textures/pimpkin.png");
 	if (texture == NULL)
 		exit(EXIT_FAILURE);
 	while (i < WINDOWX)
 	{
+		// printf("i = %d, text_pos.x = %f\n", i, text_pos.x);
 		// printf("i = %i, x = %f, y = %f\n", i, h[2][i], h[3][i]);
-		if (h[4][i] == VERTICAL)
-			text_pos.x = (int) ((int) h[3][i] % wall_size) * texture->width / h[1][i];
-		else
-			text_pos.x = (int)  texture->width * (((int) h[2][i] % wall_size) / h[1][i]);
-		if (text_pos.x >= texture->width)
-			text_pos.x = 1;
-		ratio = h[1][i] / (texture->width);
-		draw_x(i, h[1][i], 0xffff009d, param->img, param->mlx, text_pos, texture);
+		// if ((param->h[i]).direction == VERTICAL)
+		// 	text_pos.x = (int) ((int) param->h[i].y % wall_size) * texture->width / param->h[i].h;
+		// else
+		// 	text_pos.x = (int)  texture->width * (((int) param->h[i].x % wall_size) / param->h[i].h);
+		// while (text_pos.x >= texture->width)
+		// {
+		// 	text_pos.x = text_pos.x - texture->width;
+		// 	// printf("skruik\n");
+		// 	// text_pos.x = 1;
+		// }
+		// ratio = param->h[i].h / (texture->width);
+		printf("x = %f\n", param->h[i].x);
+		if ((int) param->h[i].y % wall_size == 0)
+		{
+			printf("yo, i = %d\n", i);
+			int y = 0;
+			while (y < WINDOWY)
+				colorpixel(param->img, i, y++, 0xffff009d);
+		}
+		// else
+		// 	draw_x(i, param->h[i].h, 0xffff009d, param->img, param->mlx, text_pos, texture);
 		// text_pos.x++;
 		i++;
 		// i = i + 100;
@@ -50,4 +63,5 @@ void	printcub3d(void *param1)
 		// 	text_pos.x++;
 		// }
 	}
+	// printf("\n\n\n");
 }

@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 09:38:31 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 17:49:25 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/22 17:11:12 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,18 @@
 void	draw_x(int x, int height, int clr, mlx_image_t *img, mlx_t *mlx, t_2d text_pos, mlx_texture_t *texture)
 {
 	int	y;
-	int	ratio;
+	int	y0;
+	double	ratio;
+	double	ratio0;
 	(void) mlx;
 	(void) clr;
 
 	y = 0;
 	text_pos.y = 1;
-	ratio = height / (texture->height);
+	ratio = (double) height / (texture->height);
+	ratio0 = ratio;
+	// printf("ratio = %f, %d\n", ratio, (int) ratio);
+	// printf("height = %d, textureheight = %u\n", height, (texture->height));
 	while (y < WINDOWY)
 	{
 		while (y < (WINDOWY - height) / 2)
@@ -32,16 +37,18 @@ void	draw_x(int x, int height, int clr, mlx_image_t *img, mlx_t *mlx, t_2d text_
 			colorpixel(img, x, y, 0xffdabe93);
 			y++;
 		}
+		y0 = y;
 		while (y < ((WINDOWY - height) / 2) + height)
 		{
-			printf("y = %f\n", text_pos.y);
+			// printf("y = %d, texture.y = %f\n", y, text_pos.y);
 			// colorpixel(img, x, y, clr);
 			if (x > 0 && x < WINDOWX && y > 0 && y < WINDOWY && text_pos.x > 1 && text_pos.x < texture->width && text_pos.y > 1 && text_pos.y < texture->height)
 				((unsigned int *) img->pixels)[(int)x + (int)y * (int)WINDOWX] = ((unsigned int *) texture->pixels)[(int)text_pos.x + (int)text_pos.y * (int)texture->width];
 			y++;
-			if (y == ratio)
+			if ((y - y0) == (int) ratio)
 			{
-				ratio = ratio + ratio;
+				ratio = ratio + ratio0;
+				// printf("ratio = %f, %d\n", ratio, (int) ratio);
 				text_pos.y++;
 			}
 			// text_pos.y++;

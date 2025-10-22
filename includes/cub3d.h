@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/14 15:54:45 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/22 16:58:38 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,12 +66,21 @@ typedef struct	s_player
 	double	angle;
 }			t_player;
 
+typedef struct	s_heights
+{
+	double	angle;
+	double	h;
+	double	x;
+	double	y;
+	int		direction;
+}			t_heights;
+
 typedef struct	s_param
 {
 	char		**map;
 	t_player	player;
 	mlx_t		*mlx;
-	double		**h;
+	t_heights	*h;
 	double		inv_distance;
 	mlx_image_t	*img;
 }				t_param;
@@ -87,10 +96,10 @@ void	printcub3d(void *param1);
 /* RAY CASTING */
 t_2d	coord_to_map(t_2d coord);
 t_2d	coord_to_map2(double x, double y);
-void	ray_casting(double ***h, double angle, char **map, t_2d player, int mapx, int mapy, int x);
+void	ray_casting(t_heights **h, double angle, char **map, t_2d player, int mapx, int mapy, int x);
 
 /*CALCULUS*/
-double	**calcul(t_2d player, char **map, int mapx, int mapy, double look, double inv_distance, double **h);
+t_heights	*calcul(t_2d player, char **map, int mapx, int mapy, double look, double inv_distance, t_heights *h);
 void	draw_x(int x, int height, int clr, mlx_image_t	*img, mlx_t *mlx, t_2d text_pos, mlx_texture_t *texture);
 double	height(double wall_distance);
 t_2d	map_to_coord(int x, int y, int mode);

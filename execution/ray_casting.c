@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:04:54 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 15:59:33 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/22 16:58:14 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,32 +93,30 @@ t_2d	ray_casting_vertical(double angle, char **map, t_2d player, int mapx, int m
 	return (ray);
 }
 
-void	ray_casting(double ***h, double angle, char **map, t_2d player, int mapx, int mapy, int x)
+void	ray_casting(t_heights **h, double angle, char **map, t_2d player, int mapx, int mapy, int x)
 {
 	t_2d	horizontal_ray;
 	t_2d	vertical_ray;
 	double	horizontal_distance;
 	double	vertical_distance;
 
-	(void)h;
-	(void)x;
 	horizontal_ray = ray_casting_horizontal(angle, map, player, mapx, mapy);
 	vertical_ray = ray_casting_vertical(angle, map, player, mapx, mapy);
 	horizontal_distance = wall_distance(player, horizontal_ray);
 	vertical_distance = wall_distance(player, vertical_ray);
 	if (horizontal_distance < vertical_distance)
 	{
-		h[0][1][x] = height(horizontal_distance);
-		h[0][2][x] = horizontal_ray.x;
-		h[0][3][x] = horizontal_ray.y;
-		h[0][4][x] = (double) HORIZONTAL;
+		h[0][x].h = height(horizontal_distance);
+		h[0][x].x = horizontal_ray.x;
+		h[0][x].y = horizontal_ray.y;
+		h[0][x].direction = (double) HORIZONTAL;
 	}
 	else
 	{
-		h[0][1][x] = height(vertical_distance);
-		h[0][2][x] = vertical_ray.x;
-		h[0][3][x] = vertical_ray.y;
-		h[0][4][x] = (double) VERTICAL;
+		h[0][x].h = height(vertical_distance);
+		h[0][x].x = vertical_ray.x;
+		h[0][x].y = vertical_ray.y;
+		h[0][x].direction = (double) VERTICAL;
 	}
 	// return (ft_min(ray_casting_horizontal(angle, map, player, mapx, mapy), ray_casting_vertical(angle, map, player, mapx, mapy)));
 }
