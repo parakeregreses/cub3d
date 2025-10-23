@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:04:54 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/22 16:58:14 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/23 13:44:23 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ t_2d	ray_casting_horizontal(double angle, char **map, t_2d player, int mapx, int
 	x_sign = ft_x_sign(angle);
 	y_sign = ft_y_sign(angle);
 	if (y_sign > 0)
-		delta = wall_size - (int)(player.y) % (wall_size);
+		delta = (wall_size) - (int)(player.y) % (wall_size);
 	else
 		delta = (int)(player.y) % (wall_size);
 	ray.y = player.y + y_sign * delta;
@@ -75,7 +75,7 @@ t_2d	ray_casting_vertical(double angle, char **map, t_2d player, int mapx, int m
 	x_sign = ft_x_sign(angle);
 	y_sign = ft_y_sign(angle);
 	if (x_sign > 0)
-		delta = wall_size - (int)(player.x) % (wall_size);
+		delta = (wall_size) - (int)(player.x) % (wall_size);
 	else
 		delta = (int)(player.x) % (wall_size);
 	ray.x = player.x + x_sign * delta;
