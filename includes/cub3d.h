@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/22 16:58:38 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/23 13:52:48 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,6 @@
 
 # define wall_size WINDOWX/2
 # define OMEGA M_PI/2
-// # define screen_distance WINDOWX/(2 * tan(ft_rad(OMEGA/2)))
-// # define screen_distance 100
 # define M_PI	3.14159265358979323846
 
 // ====== STRUCTURES ====== //
