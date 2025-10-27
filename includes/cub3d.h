@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/27 11:57:08 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/27 13:03:16 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@
 
 // ============================ ASSETS ===============================
 
-# define WINDOWX 2000
-# define WINDOWY 1700
+# define WINDOWX 3840
+# define WINDOWY 2160
 # define VERTICAL 1
 # define HORIZONTAL 0
 

@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:30:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/27 12:55:45 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/27 13:11:51 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,12 +39,10 @@ void	printcub3d(void *param1)
 	t_2d		text_pos;
 	t_texture	textures;
 
-	textures.N = mlx_load_png("./textures/mossy.png");
-	textures.W = mlx_load_png("./textures/bluestone.png");
-	textures.E = mlx_load_png("./textures/pimpkin.png");
-	textures.S = mlx_load_png("./textures/redbrick.png");
-	// if (textures.N == NULL || textures.W == NULL || textures.S == NULL || textures.E == NULL)
-	// 	exit(EXIT_FAILURE);
+	textures.N = mlx_load_png("./textures/alien.png");
+	textures.W = mlx_load_png("./textures/alien.png");
+	textures.E = mlx_load_png("./textures/alien.png");
+	textures.S = mlx_load_png("./textures/alien.png");
 	text_pos.y = 0;
 	param = (t_param *) param1;
 	i = 0;
@@ -53,16 +51,23 @@ void	printcub3d(void *param1)
 	{
 		texture = choose_texture(param->h[i].angle + ft_rad(param->player.angle), textures, param->h[i].direction);
 		if (param->h[i].direction == VERTICAL)
-			text_pos.x = (texture->width * ((double)((int)param->h[i].y % (wall_size))) / (wall_size));
+		{
+			text_pos.x = (double)((int)param->h[i].y % (wall_size));
+			if (sin(param->h[i].angle + ft_rad(param->player.angle)) > 0)
+				text_pos.x = wall_size - text_pos.x;
+			text_pos.x = texture->width * text_pos.x / (wall_size);
+		}
 		else
-			text_pos.x = (texture->width * ((double)((int)param->h[i].x % (wall_size))) / (wall_size));
+		{
+			text_pos.x = (double) ((int)param->h[i].x % (wall_size));
+			if (cos(param->h[i].angle + ft_rad(param->player.angle)) > 0)
+				text_pos.x = wall_size - text_pos.x;
+			text_pos.x = texture->width * text_pos.x / (wall_size);
+		}
 		if ((int) text_pos.x < 0)
 			text_pos.x = 0;
 		if	(text_pos.x > texture->width)
-		{
-			// printf("%f\n", text_pos.x);
 			text_pos.x = texture->width;
-		}
 		draw_x(i, param->h[i].h, 0xffff009d, param->img, param->mlx, text_pos, texture);
 		i++;
 	}
