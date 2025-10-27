@@ -9,6 +9,7 @@ SRCS = 	execution/draw_x.c\
 		execution/ray_casting.c\
 		execution/main.c\
 		execution/hooks.c\
+		execution/hook_moves.c\
 		execution/printcub3d.c\
 		execution/textures.c\
 		execution/launch_window.c\

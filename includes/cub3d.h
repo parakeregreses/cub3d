@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/27 21:31:24 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/27 22:36:09 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,6 +99,10 @@ typedef struct	s_param
 
 /*DISPLAY*/
 void	ft_hook_keys(void *param);
+void	ft_hook_w(t_param *param, double buffer, int speed);
+void	ft_hook_s(t_param *param, double buffer, int speed);
+void	ft_hook_a(t_param *param, double buffer, int speed);
+void	ft_hook_d(t_param *param, double buffer, int speed);
 void	launch_window(t_param param);
 
 /*IMAGE*/
