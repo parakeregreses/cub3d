@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/27 13:03:16 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/27 13:39:23 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,14 @@ typedef struct	s_heights
 	int		direction;
 }			t_heights;
 
+typedef struct	s_texture
+{
+	mlx_texture_t	*W;
+	mlx_texture_t	*N;
+	mlx_texture_t	*S;
+	mlx_texture_t	*E;
+}				t_texture;
+
 typedef struct	s_param
 {
 	char		**map;
@@ -81,15 +89,8 @@ typedef struct	s_param
 	t_heights	*h;
 	double		inv_distance;
 	mlx_image_t	*img;
+	t_texture	*textures;
 }				t_param;
-
-typedef struct	s_texture
-{
-	mlx_texture_t	*W;
-	mlx_texture_t	*N;
-	mlx_texture_t	*S;
-	mlx_texture_t	*E;
-}				t_texture;
 
 /*DISPLAY*/
 void	ft_hook_keys(void *param);
