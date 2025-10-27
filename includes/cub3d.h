@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/27 13:39:23 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/27 21:31:24 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@
 
 // ============================ ASSETS ===============================
 
-# define WINDOWX 3840
-# define WINDOWY 2160
+# define WINDOWX 2280
+# define WINDOWY 1800
 # define VERTICAL 1
 # define HORIZONTAL 0
 
@@ -83,31 +83,37 @@ typedef struct	s_texture
 
 typedef struct	s_param
 {
-	char		**map;
-	t_player	player;
-	mlx_t		*mlx;
-	t_heights	*h;
-	double		inv_distance;
-	mlx_image_t	*img;
-	t_texture	*textures;
-}				t_param;
+	char			**map;
+	t_player		player;
+	mlx_t			*mlx;
+	t_heights		*h;
+	double			inv_distance;
+	mlx_image_t		*img;
+	t_texture		*textures;
+	mlx_texture_t	*texture;
+	int				floor;
+	int				ceiling;
+	int				mapx;
+	int				mapy;
+}					t_param;
 
 /*DISPLAY*/
 void	ft_hook_keys(void *param);
+void	launch_window(t_param param);
 
 /*IMAGE*/
-void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
-// int		texture(mlx_t *mlx, int x, int y);
-void	printcub3d(void *param1);
+void		colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
+t_texture	*load_textures(t_data initial_data);
+void		printcub3d(void *param1);
 
 /* RAY CASTING */
 t_2d	coord_to_map(t_2d coord);
 t_2d	coord_to_map2(double x, double y);
-void	ray_casting(t_heights **h, double angle, char **map, t_2d player, int mapx, int mapy, int x);
+void	ray_casting(t_heights **h, double angle, t_param *param, int x);
 
 /*CALCULUS*/
-t_heights	*calcul(t_2d player, char **map, int mapx, int mapy, double look, double inv_distance, t_heights *h);
-void	draw_x(int x, double height, int clr, mlx_image_t	*img, mlx_t *mlx, t_2d text_pos, mlx_texture_t *texture);
+t_heights	*calcul(t_param *param, double look, t_heights *h);
+void	draw_x(int x, double height, t_param *param, t_2d text_pos);
 double	height(double wall_distance);
 t_2d	map_to_coord(int x, int y, int mode);
 double	wall_distance(t_2d player, t_2d wall);

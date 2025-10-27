@@ -7,10 +7,11 @@ SRCS = 	execution/draw_x.c\
 		execution/coord_to_map.c\
 		execution/calcul.c\
 		execution/ray_casting.c\
-		execution/texture.c\
 		execution/main.c\
 		execution/hooks.c\
 		execution/printcub3d.c\
+		execution/textures.c\
+		execution/launch_window.c\
 
 # SRCS = execution/texture.c 
 

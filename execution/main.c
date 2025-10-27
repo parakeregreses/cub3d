@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/27 13:41:09 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/27 21:57:40 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,104 +32,56 @@ t_heights	*alloc_h(void)
 	return (h);
 }
 
-int	texture_error(char *texture)
-{
-	printf("%s is not a valid texture\n", texture);
-	return (1);
-}
-
-t_texture	*load_textures(t_data initial_data)
-{	
-	t_texture	*textures;
-	int			error;
-
-	error = 0;
-	textures = malloc(sizeof(t_texture));
-	textures->N = mlx_load_png(initial_data.north);
-	if (textures->N == NULL)
-		error = texture_error(initial_data.north);
-	textures->W = mlx_load_png(initial_data.west);
-	if (textures->W == NULL)
-		error = texture_error(initial_data.west);
-	textures->E = mlx_load_png(initial_data.east);
-	if (textures->E == NULL)
-		error = texture_error(initial_data.east);
-	textures->S = mlx_load_png(initial_data.south);
-	if (textures->S == NULL)
-		error = texture_error(initial_data.south);
-	if (error > 0)
-		return (NULL);
-	return (textures);
-}
-
-t_data	parsing(int argc, char **argv)
+t_data	parsing(void)
 {
 	t_data	initial_data;
-
-	(void) argc;
-	(void) argv;
 
 	initial_data.map = malloc(sizeof(char *) * 5);
 	initial_data.map[0] = ft_strdup("1111111");
 	initial_data.map[1] = ft_strdup("1010001");
 	initial_data.map[2] = ft_strdup("10000N1");
 	initial_data.map[3] = ft_strdup("1111111");
-	initial_data.map[4] = NULL;	
+	initial_data.map[4] = NULL;
 	initial_data.north = "./textures/pimpkin.png";
 	initial_data.south = "./textures/pimpkin.png";
 	initial_data.east = "./textures/pimpkin.png";
 	initial_data.west = "./textures/pimpkin.png";
+	initial_data.mapx = 4; // test
+	initial_data.mapy = 7; // test
+	// initial_data.floor = 0xffdabe93;
+	// initial_data.ceiling = 0xffabf8a3;
 	return (initial_data);
 }
 
-void	launch_window(t_param param, t_heights *h)
+int	main(void)
 {
-	param.mlx = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
-	if (param.mlx == NULL)
-	{
-		printf("Error\nmlx = NULL\n");
-		free(h);
-		exit(EXIT_FAILURE);
-	}
-	param.img = mlx_new_image(param.mlx, WINDOWX, WINDOWY);
-	if (param.img == NULL)
-	{
-		mlx_close_window(param.mlx);
-		printf("Error\nimg = NULL\n");
-		free(h);
-		exit(EXIT_FAILURE);
-	}
-	if (mlx_image_to_window(param.mlx, param.img, 0, 0) == -1)
-	{
-		mlx_close_window(param.mlx);
-		printf("Error\ndisplay image\n");
-		free(h);
-		exit(EXIT_FAILURE);
-	}
-	mlx_loop_hook(param.mlx, printcub3d, &param);
-	mlx_loop_hook(param.mlx, ft_hook_keys, &param);
-	mlx_loop(param.mlx);
-	mlx_close_window(param.mlx);
-	mlx_terminate(param.mlx);
-}
-
-int	main(int argc, char **argv)
-{
-	t_data	initial_data;
+	t_data		initial_data;
 	t_param		param;
 	t_heights	*h;
 
-	initial_data = parsing(argc, argv);
+	initial_data = parsing();
 	param.map = initial_data.map;
 	param.textures = load_textures(initial_data);
 	if (param.textures == NULL)
 		return (1);
-	param.player.position = map_to_coord(2, 5, 0);
+	param.mapx = initial_data.mapx;
+	param.mapy = initial_data.mapy;
+	param.ceiling = 0xffdabe93;
+	// param.ceiling = *initial_data.ceiling;
+	param.floor = 0xffabf8a3;
+	// param.floor = *initial_data.floor;
 	param.player.angle = 180;
+	param.player.position = map_to_coord(2, 5, 0);
 	param.inv_distance = (2 * tan(OMEGA / 2)) / WINDOWX;
 	h = alloc_h();
+	if (h == NULL)
+	{
+		free(param.textures);
+		return (1);
+	}
 	param.h = h;
-	launch_window(param, h);
+	launch_window(param);
 	free(h);
 	free(param.textures);
+	free(initial_data.map); // test
 }

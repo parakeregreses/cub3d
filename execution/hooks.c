@@ -6,14 +6,14 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:29:36 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/27 13:06:03 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/27 21:50:54 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	ft_hook_moves2(t_param *param, double increasex, double increasey, int speed);
-void	ft_hook_moves(t_param *param, double increasex, double increasey, int speed);
+void	ft_hook_moves2(t_param *param, double x, double y, int speed);
+void	ft_hook_moves(t_param *param, double x, double y, int speed);
 
 int	is_wall(double x, double y, char **map)
 {
@@ -31,13 +31,13 @@ int	is_wall(double x, double y, char **map)
 void	ft_hook_keys(void *param1)
 {
 	t_param	*param;
-	double	increasey;
-	double	increasex;
+	double	y;
+	double	x;
 	int		speed;
 	int		turn_speed;
-	
-	increasex = 0;
-	increasey = 0;
+
+	x = 0;
+	y = 0;
 	speed = 100;
 	turn_speed = 5;
 	param = (t_param *) param1;
@@ -47,54 +47,58 @@ void	ft_hook_keys(void *param1)
 		param->player.angle = param->player.angle - turn_speed;
 	if (mlx_is_key_down(param->mlx, MLX_KEY_RIGHT) == TRUE)
 		param->player.angle = param->player.angle + turn_speed;
-	ft_hook_moves(param, increasex, increasey, speed);
+	ft_hook_moves(param, x, y, speed);
 }
 
-void	ft_hook_moves(t_param *param, double increasex, double increasey, int speed)
+void	ft_hook_moves(t_param *param, double x, double y, int speed)
 {
 	if (mlx_is_key_down(param->mlx, MLX_KEY_W) == TRUE)
 	{
-		increasex = -sin(ft_rad(param->player.angle)) * speed;
-		increasey = cos(ft_rad(param->player.angle)) * speed;
-		if (is_wall(param->player.position.x + increasex, param->player.position.y + increasey, param->map) == FALSE)
+		x = -sin(ft_rad(param->player.angle)) * speed;
+		y = cos(ft_rad(param->player.angle)) * speed;
+		if (is_wall(param->player.position.x + x,
+				param->player.position.y + y, param->map) == FALSE)
 		{
-			param->player.position.x = param->player.position.x + increasex;
-			param->player.position.y = param->player.position.y + increasey;
+			param->player.position.x = param->player.position.x + x;
+			param->player.position.y = param->player.position.y + y;
 		}
 	}
 	if (mlx_is_key_down(param->mlx, MLX_KEY_S) == TRUE)
 	{
-		increasex = sin(ft_rad(param->player.angle)) * speed;
-		increasey = -cos(ft_rad(param->player.angle)) * speed;
-		if (is_wall(param->player.position.x + increasex, param->player.position.y + increasey, param->map) == FALSE)
+		x = sin(ft_rad(param->player.angle)) * speed;
+		y = -cos(ft_rad(param->player.angle)) * speed;
+		if (is_wall(param->player.position.x + x,
+				param->player.position.y + y, param->map) == FALSE)
 		{
-			param->player.position.x = param->player.position.x + increasex;
-			param->player.position.y = param->player.position.y + increasey;
+			param->player.position.x = param->player.position.x + x;
+			param->player.position.y = param->player.position.y + y;
 		}
 	}
-	ft_hook_moves2(param, increasex, increasex, speed);
+	ft_hook_moves2(param, x, x, speed);
 }
 
-void	ft_hook_moves2(t_param *param, double increasex, double increasey, int speed)
+void	ft_hook_moves2(t_param *param, double x, double y, int speed)
 {
 	if (mlx_is_key_down(param->mlx, MLX_KEY_A) == TRUE)
 	{
-		increasex = sin(ft_rad(90 - param->player.angle)) * speed;
-		increasey = cos(ft_rad(90 - param->player.angle)) * speed;
-		if (is_wall(param->player.position.x + increasex, param->player.position.y + increasey, param->map) == FALSE)
+		x = sin(ft_rad(90 - param->player.angle)) * speed;
+		y = cos(ft_rad(90 - param->player.angle)) * speed;
+		if (is_wall(param->player.position.x + x,
+				param->player.position.y + y, param->map) == FALSE)
 		{
-			param->player.position.x = param->player.position.x + increasex;
-			param->player.position.y = param->player.position.y + increasey;
+			param->player.position.x = param->player.position.x + x;
+			param->player.position.y = param->player.position.y + y;
 		}
 	}
 	if (mlx_is_key_down(param->mlx, MLX_KEY_D) == TRUE)
 	{
-		increasex = -sin(ft_rad(90 - param->player.angle)) * speed;
-		increasey = -cos(ft_rad(90 - param->player.angle)) * speed;
-		if (is_wall(param->player.position.x + increasex, param->player.position.y + increasey, param->map) == FALSE)
+		x = -sin(ft_rad(90 - param->player.angle)) * speed;
+		y = -cos(ft_rad(90 - param->player.angle)) * speed;
+		if (is_wall(param->player.position.x + x,
+				param->player.position.y + y, param->map) == FALSE)
 		{
-			param->player.position.x = param->player.position.x + increasex;
-			param->player.position.y = param->player.position.y + increasey;
+			param->player.position.x = param->player.position.x + x;
+			param->player.position.y = param->player.position.y + y;
 		}
 	}
 }

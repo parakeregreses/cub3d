@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:22:58 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/27 12:52:31 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/27 21:02:52 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 // // h[1][xscreen] = hauteur percue du mur en xscreen
 
 // look : l'angle vers lequel on regarde
-t_heights	*calcul(t_2d player, char **map, int mapx, int mapy, double look, double inv_distance, t_heights *h)
+t_heights	*calcul(t_param *param, double look, t_heights *h)
 {
 	int		x;
 	double	tangle;
@@ -26,11 +26,11 @@ t_heights	*calcul(t_2d player, char **map, int mapx, int mapy, double look, doub
 	h[0].angle = -M_PI / 4;
 	while (x < WINDOWX)
 	{
-		ray_casting(&h, h[x].angle + look, map, player, mapx, mapy, x);
+		ray_casting(&h, h[x].angle + look, param, x);
 		h[x].h = h[x].h / cos(h[x].angle);
 		tangle = tan(h[x].angle);
 		x++;
-		h[x].angle = atan(tangle + inv_distance);
+		h[x].angle = atan(tangle + param->inv_distance);
 	}
 	return (h);
 }
