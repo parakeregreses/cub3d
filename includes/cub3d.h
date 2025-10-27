@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/23 13:52:48 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/27 11:57:08 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,14 @@ typedef struct	s_param
 	mlx_image_t	*img;
 }				t_param;
 
+typedef struct	s_texture
+{
+	mlx_texture_t	*W;
+	mlx_texture_t	*N;
+	mlx_texture_t	*S;
+	mlx_texture_t	*E;
+}				t_texture;
+
 /*DISPLAY*/
 void	ft_hook_keys(void *param);
 
@@ -98,7 +106,7 @@ void	ray_casting(t_heights **h, double angle, char **map, t_2d player, int mapx,
 
 /*CALCULUS*/
 t_heights	*calcul(t_2d player, char **map, int mapx, int mapy, double look, double inv_distance, t_heights *h);
-void	draw_x(int x, int height, int clr, mlx_image_t	*img, mlx_t *mlx, t_2d text_pos, mlx_texture_t *texture);
+void	draw_x(int x, double height, int clr, mlx_image_t	*img, mlx_t *mlx, t_2d text_pos, mlx_texture_t *texture);
 double	height(double wall_distance);
 t_2d	map_to_coord(int x, int y, int mode);
 double	wall_distance(t_2d player, t_2d wall);
