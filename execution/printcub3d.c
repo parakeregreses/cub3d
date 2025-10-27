@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:30:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/27 10:31:36 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/27 11:11:35 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	printcub3d(void *param1)
 	param = (t_param *) param1;
 	i = 0;
 	param->h = calcul(param->player.position, param->map, 4, 7, ft_rad(param->player.angle), param->inv_distance, param->h);
-	texture = mlx_load_png("./textures/pimpkin.png");
+	texture = mlx_load_png("./textures/alien.png");
 	if (texture == NULL)
 		exit(EXIT_FAILURE);
 	// text_pos.x = 0;

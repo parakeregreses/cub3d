@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 09:38:31 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/27 10:39:14 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/27 11:08:37 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,10 @@ void	draw_x(int x, int height, int clr, mlx_image_t *img, mlx_t *mlx, t_2d text_
 
 	y = 0;
 	i = 1;
-	ratio = (double) height / (texture->height);
-	// if ((int) ratio < 1)
-	// 	ratio = 1;
+		ratio = (double) height / (texture->height);
 	ratio0 = ratio;
+	if (height >= WINDOWY)
+		text_pos.y = (height - WINDOWY) / (2 * ratio);
 	while (y < WINDOWY)
 	{
 		while (y < (WINDOWY - height) / 2)
