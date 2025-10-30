@@ -11,13 +11,13 @@ SRCS = 	execution/draw_x.c\
 		execution/hooks.c\
 		execution/hook_moves.c\
 		execution/printcub3d.c\
+		execution/launch_window.c\
 		parsing/error.c\
 		parsing/map_validation.c\
 		parsing/rule_validation.c\
 		parsing/rule_validation_utils.c\
 		parsing/token_utils.c\
-		execution/textures.c\
-		execution/launch_window.c\
+		parsing/load_elements.c\
 
 # SRCS = execution/texture.c 
 

@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 20:22:17 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 11:04:33 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:23:16 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,28 +67,32 @@ static int	handle_texture_line(char *line, t_texture *textures)
 	return (0);
 }
 
-static int parse_rgb_component(char *cursor)
+static int	parse_rgb_component(char **cursor, int *value)
 {
-	int	value;
-	int	digits;
+	char	*ptr;
+	long	acc;
 
-	cursor = (char *)skip_space(cursor);
-	value = 0;
-	digits = 0;
-	while (cursor[digits] && ft_isdigit(cursor[digits]))
+	ptr = (char *)skip_space(*cursor);
+	if (!ptr || !ft_isdigit(*ptr))
+		return (0);
+	acc = 0;
+	while (ft_isdigit(*ptr))
 	{
-		value = value * 10 + (cursor[digits] - '0');
-		digits++;
+		acc = acc * 10 + (*ptr - '0');
+		if (acc > 255)
+			return (0);
+		ptr++;
 	}
-	*cursor = *(cursor + digits);
-	return (value);
+	*cursor = ptr;
+	*value = (int)acc;
+	return (1);
 }
 
 static int	load_color_token(char *line, const char *token, int *dst)
 {
 	char	*cursor;
 	char	*payload;
-	int		res;
+	int		rgb[3];
 	int		i;
 
 	i = 0;
@@ -99,15 +103,25 @@ static int	load_color_token(char *line, const char *token, int *dst)
 	cursor = payload;
 	while (i < 3)
 	{
-		res = parse_rgb_component(cursor);
- 		if (++i < 3)
-			cursor = (char *)skip_space(cursor + 1);
-		printf("cursor:%d\n", res);
+		if (!parse_rgb_component(&cursor, &rgb[i]))
+			return (0);
+		if (++i < 3)
+		{
+			cursor = (char *)skip_space(cursor);
+			if (*cursor != ',')
+				return (0);
+			cursor++;
+		}
 	}
+	cursor = (char *)skip_space(cursor);
+	if (*cursor != '\0')
+		return (0);
 	if (*token == 'F')
-		*dst = 0xffdabe93;
+		*dst = rgb_to_hex((unsigned char)rgb[2], (unsigned char)rgb[1],
+				(unsigned char)rgb[0], 0xff);
 	else if (*token == 'C')
-		*dst = 0xffabf8a3;
+		*dst = rgb_to_hex((unsigned char)rgb[2], (unsigned char)rgb[1],
+				(unsigned char)rgb[0], 0xff);
 	return (1);
 }
 
@@ -147,27 +161,3 @@ t_texture	*load_elements(char *map_file, t_param *param)
 	close(fd);
 	return (textures);
 }
-
-/* t_texture	*load_textures(t_data initial_data)
-{
-	t_texture	*textures;
-	int			error;
-
-	error = 0;
-	textures = malloc(sizeof(t_texture));
-	textures->n = mlx_load_png(initial_data.north);
-	if (textures->n == NULL)
-		error = texture_error(initial_data.north);
-	textures->w = mlx_load_png(initial_data.west);
-	if (textures->w == NULL)
-		error = texture_error(initial_data.west);
-	textures->e = mlx_load_png(initial_data.east);
-	if (textures->e == NULL)
-		error = texture_error(initial_data.east);
-	textures->s = mlx_load_png(initial_data.south);
-	if (textures->s == NULL)
-		error = texture_error(initial_data.south);
-	if (error > 0)
-		return (NULL);
-	return (textures);
-} */
