@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 11:28:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 11:54:21 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 16:27:00 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@ void	set_player(char **map, t_player *player)
 		{
 			if (is_player_char(map[x][y]))
 			{
-				ft_printf("Found player at: %d, %d\n", x, y);
 				player->position = map_to_coord(x, y, 0);
 				set_orientation(player, map[x][y]);
 				map[x][y] = '0';
