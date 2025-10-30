@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 10:14:29 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 10:31:27 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static int	is_player_char(char c)
 void	set_orientation(t_player *player, char player_char)
 {
 	if (player_char == 'N')
-		player->angle = 180;
+		player->angle = 90;
 	else if (player_char == 'S')
 		player->angle = 0;
 	else if (player_char == 'E')
