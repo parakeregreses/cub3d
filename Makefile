@@ -23,6 +23,9 @@ SRCS = 	execution/draw_x.c\
 		parsing/map_validation_bfs.c\
 		parsing/map_validation_util.c\
 		parsing/map_validation_error.c\
+		parsing/parse_line.c\
+		parsing/process_line.c\
+		parsing/texture_payload.c\
 
 # SRCS = execution/texture.c 
 

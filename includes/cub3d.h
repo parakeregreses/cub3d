@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/30 11:58:47 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 13:50:49 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@
 
 // ============================ ASSETS ===============================
 
-# define WINDOWX 2280
-# define WINDOWY 1800
+# define WINDOWX 2000
+# define WINDOWY 1000
 # define VERTICAL 1
 # define HORIZONTAL 0
 
@@ -248,11 +248,17 @@ void		validate_map_connected(char **grid, size_t width, size_t height,
 				int fd);
 void		ensure_required(const int seen[], const struct s_rule rules[],
 				size_t rule_count, int fd);
+void		parse_lines(int fd, int seen[], struct s_rule rules[]);
+enum e_line_kind	process_line(char *line, int seen[],
+	const struct s_rule rules[], size_t rule_count);
+void		validate_texture_payload(const char *pay, enum e_error err, int fd);
 
 /* ERROR HANDLING */
 void		exit_message(enum e_error error);
 void		exit_message_with_fd(enum e_error error, int fd);
 void		abort_with_grid_error(char **grid, enum e_error error,
 				int fd);
+void		exit_with_size_error(int fd, char ***lines, char **line,
+				enum e_error error);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 20:23:23 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/27 21:52:48 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:40:35 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static void	free_exit(t_heights *h, t_texture *textures)
 
 void	launch_window(t_param param)
 {
-	param.mlx = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
+	param.mlx = mlx_init(WINDOWX, WINDOWY, "cub3d", false);
 	if (param.mlx == NULL)
 	{
 		printf("Error\nmlx = NULL\n");

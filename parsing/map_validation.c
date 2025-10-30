@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:22 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/30 11:57:18 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 13:50:05 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,14 +84,6 @@ static void	validate_trailing_content(int fd, char **map_lines)
 		free(line);
 		line = get_next_line(fd);
 	}
-}
-
-static void	exit_with_size_error(int fd, char ***lines, char **line,
-			enum e_error error)
-{
-	free(*line);
-	free_tab((void **)*lines);
-	exit_message_with_fd(error, fd);
 }
 
 static int	process_map_line(int fd, char ***lines, char **line, int *row_count)
