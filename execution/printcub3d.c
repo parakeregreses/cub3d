@@ -3,51 +3,75 @@
 /*                                                        :::      ::::::::   */
 /*   printcub3d.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:30:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 17:48:43 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/30 07:33:31 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+mlx_texture_t	*choice(double angle, t_texture *textures, int dir)
+{
+	if (cos(angle) > 0)
+	{
+		if (dir == HORIZONTAL)
+			return (textures->s);
+		if (sin(angle) > 0)
+			return (textures->w);
+		return (textures->e);
+	}
+	if (dir == HORIZONTAL)
+		return (textures->n);
+	if (sin(angle) > 0)
+		return (textures->w);
+	return (textures->e);
+}
+
+int	texture_x(int direction, t_heights h, double angle, double texture_width)
+{
+	int	x;
+
+	if (direction == VERTICAL)
+	{
+		x = (double)((int)h.y % (wall_size));
+		if (sin(h.angle + ft_rad(angle)) > 0)
+			x = wall_size - x;
+		x = texture_width * x / (wall_size);
+	}
+	else
+	{
+		x = (double)((int)h.x % (wall_size));
+		if (cos(h.angle + ft_rad(angle)) > 0)
+			x = wall_size - x;
+		x = texture_width * x / (wall_size);
+	}
+	if ((int) x < 0)
+		x = 0;
+	if (x > texture_width)
+		x = texture_width;
+	return (x);
+}
+
+// the texture pixels are 0 <= pixel < texture.width/texture.height
 void	printcub3d(void *param1)
 {
-	double		**h;
-	int			i;
-	t_param		*param;
-	mlx_texture_t	*texture;
-	t_2d		text_pos;
-	int	ratio;
+	int				i;
+	t_param			*param;
+	t_2d			text_pos;
 
-	text_pos.y = 1;
+	text_pos.y = 0;
 	param = (t_param *) param1;
 	i = 0;
-	h = calcul(param->player.position, param->map, 4, 7, ft_rad(param->player.angle), param->inv_distance, param->h);
-	// texture = mlx_load_png("./pimpkin.png");
-	texture = mlx_load_png("./textures/pimpkin.png");
-	if (texture == NULL)
-		exit(EXIT_FAILURE);
+	param->h = calcul(param, ft_rad(param->player.angle), param->h);
 	while (i < WINDOWX)
 	{
-		// printf("i = %i, x = %f, y = %f\n", i, h[2][i], h[3][i]);
-		if (h[4][i] == VERTICAL)
-			text_pos.x = (int) ((int) h[3][i] % wall_size) * texture->width / h[1][i];
-		else
-			text_pos.x = (int)  texture->width * (((int) h[2][i] % wall_size) / h[1][i]);
-		if (text_pos.x >= texture->width)
-			text_pos.x = 1;
-		ratio = h[1][i] / (texture->width);
-		draw_x(i, h[1][i], 0xffff009d, param->img, param->mlx, text_pos, texture);
-		// text_pos.x++;
+		param->texture = choice(param->h[i].angle + ft_rad(param->player.angle),
+				param->textures, param->h[i].direction);
+		text_pos.x = texture_x(param->h[i].direction, param->h[i],
+				param->player.angle, param->texture->width);
+		draw_x(i, param->h[i].h, param, text_pos);
 		i++;
-		// i = i + 100;
-		// i = i + texture->width;
-		// if (i == ratio)
-		// {
-		// 	ratio = ratio + ratio;
-		// 	text_pos.x++;
-		// }
 	}
 }

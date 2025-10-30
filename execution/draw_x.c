@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 09:38:31 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/14 17:49:25 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/27 22:19:27 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,91 +14,66 @@
 
 // draw the wall on the x coordinate of the screen,
 // with the height of the wall known
-		
-void	draw_x(int x, int height, int clr, mlx_image_t *img, mlx_t *mlx, t_2d text_pos, mlx_texture_t *texture)
+
+int	is_in_scope(int x, int y, t_2d text, mlx_texture_t *texture)
 {
-	int	y;
-	int	ratio;
-	(void) mlx;
-	(void) clr;
+	if (x > 0 && x < WINDOWX)
+	{
+		if (y > 0 && y < WINDOWY)
+		{
+			if (text.x >= 0 && text.x < texture->width)
+			{
+				if (text.y >= 0 && text.y < texture->height)
+					return (TRUE);
+			}
+		}
+	}
+	return (FALSE);
+}
+
+void	image_pixel_is_texture_pixel(int x, int y, t_2d text, t_param *param)
+{
+	unsigned int	*img_pixel;
+	unsigned int	*text_pixel;
+
+	img_pixel = (unsigned int *) param->img->pixels;
+	text_pixel = (unsigned int *) param->texture->pixels;
+	img_pixel[x + y * WINDOWX]
+		= text_pixel[(int)text.x + (int)text.y * (int)param->texture->width];
+}
+
+int	find_y0(double height, int y)
+{
+	if (height <= WINDOWY)
+		return (y);
+	return (-(int)(height - WINDOWY) / 2);
+}
+
+// if the image is way bigger than our wall, the programm is really low	
+void	draw_x(int x, double height, t_param *param, t_2d text_pos)
+{
+	int			y;
+	int			y0;
+	double		ratio;
+	double		ratio0;
 
 	y = 0;
-	text_pos.y = 1;
-	ratio = height / (texture->height);
+	ratio = (double) height / (param->texture->height);
+	ratio0 = ratio;
 	while (y < WINDOWY)
 	{
 		while (y < (WINDOWY - height) / 2)
-		{
-			colorpixel(img, x, y, 0xffdabe93);
-			y++;
-		}
+			colorpixel(param->img, x, y++, param->ceiling);
+		y0 = find_y0(height, y);
+		if (y0 != y)
+			text_pos.y = -y0 / ratio;
 		while (y < ((WINDOWY - height) / 2) + height)
 		{
-			printf("y = %f\n", text_pos.y);
-			// colorpixel(img, x, y, clr);
-			if (x > 0 && x < WINDOWX && y > 0 && y < WINDOWY && text_pos.x > 1 && text_pos.x < texture->width && text_pos.y > 1 && text_pos.y < texture->height)
-				((unsigned int *) img->pixels)[(int)x + (int)y * (int)WINDOWX] = ((unsigned int *) texture->pixels)[(int)text_pos.x + (int)text_pos.y * (int)texture->width];
-			y++;
-			if (y == ratio)
-			{
-				ratio = ratio + ratio;
-				text_pos.y++;
-			}
-			// text_pos.y++;
-			if (text_pos.y == texture->height)
-				text_pos.y = 1;
+			if (is_in_scope(x, y, text_pos, param->texture))
+				image_pixel_is_texture_pixel(x, y, text_pos, param);
+			text_pos.y = (++y - y0) / ratio;
 		}
 		while (y < WINDOWY)
-		{
-			colorpixel(img, x, y, 0xffabf8a3);
-			y++;
-		}
+			colorpixel(param->img, x, y++, param->floor);
 	}
-	
-	// if (height == 0)
-	// 	return (1);
-	// return (texture->width);
 }
-
-// int	main(void)
-// {
-// 	mlx_image_t *img;
-// 	mlx_t		*mlx;
-// 	t_2d		image_pos;
-// 	mlx_texture_t	*texture;
-
-// 	texture = mlx_load_png("./text/wolftex/pics/purplestone.png");
-// 	mlx = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
-// 	if (mlx == NULL)
-// 	{
-// 		printf("Error\nmlx = NULL\n");
-// 		exit(EXIT_FAILURE);
-// 	}
-// 	img = mlx_new_image(mlx, WINDOWX, WINDOWY);
-// 	if (img == NULL)
-// 	{
-// 		mlx_close_window(mlx);
-// 		printf("Error\nimg = NULL\n");
-// 		exit(EXIT_FAILURE);
-// 	}
-// 	if (mlx_image_to_window(mlx, img, 0, 0) == -1)
-// 	{
-// 		mlx_close_window(mlx);
-// 		printf("Error\ndisplay image\n");
-// 		exit(EXIT_FAILURE);
-// 	}
-// 	image_pos.x = 1;
-// 	image_pos.y = 1;
-
-// 	int x = 0;
-// 	while (x < 100)
-// 	{
-// 		draw_x(x++, 100, 0, img, mlx, image_pos, texture);
-// 		image_pos.x++;
-// 		if (image_pos.x == texture->width)
-// 			image_pos.x = 1;
-// 	}
-// 	mlx_loop(mlx);
-// 	mlx_close_window(mlx);
-// 	mlx_terminate(mlx);
-// }

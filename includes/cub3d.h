@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/16 12:48:45 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 07:39:16 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@
 
 // ============================ ASSETS ===============================
 
-# define WINDOWX 2000
-# define WINDOWY 1700
+# define WINDOWX 2280
+# define WINDOWY 1800
 # define VERTICAL 1
 # define HORIZONTAL 0
 
@@ -40,8 +40,6 @@
 
 # define wall_size WINDOWX/2
 # define OMEGA M_PI/2
-// # define screen_distance WINDOWX/(2 * tan(ft_rad(OMEGA/2)))
-// # define screen_distance 100
 # ifndef M_PI
 #  define M_PI	3.14159265358979323846
 # endif
@@ -103,8 +101,8 @@ typedef struct s_data
 	int		*floor;
 	int		*ceiling;
 	char	**map;
-	int		mapx;
-	int		mapy;
+	size_t		mapx;
+	size_t		mapy;
 }				t_data;
 
 typedef struct s_list2d
@@ -119,15 +117,38 @@ typedef struct s_player
 	double	angle;
 }			t_player;
 
+typedef struct s_heights
+{
+	double	angle;
+	double	h;
+	double	x;
+	double	y;
+	int		direction;
+}			t_heights;
+
+typedef struct s_texture
+{
+	mlx_texture_t	*w;
+	mlx_texture_t	*n;
+	mlx_texture_t	*s;
+	mlx_texture_t	*e;
+}				t_texture;
+
 typedef struct s_param
 {
-	char		**map;
-	t_player	player;
-	mlx_t		*mlx;
-	double		**h;
-	double		inv_distance;
-	mlx_image_t	*img;
-}				t_param;
+	char			**map;
+	t_player		player;
+	mlx_t			*mlx;
+	t_heights		*h;
+	double			inv_distance;
+	mlx_image_t		*img;
+	t_texture		*textures;
+	mlx_texture_t	*texture;
+	int				floor;
+	int				ceiling;
+	size_t				mapx;
+	size_t				mapy;
+}					t_param;
 
 typedef struct s_queue_node
 {
@@ -183,20 +204,25 @@ typedef struct s_error_map
 
 /*DISPLAY*/
 void	ft_hook_keys(void *param);
+void	ft_hook_w(t_param *param, double buffer, int speed);
+void	ft_hook_s(t_param *param, double buffer, int speed);
+void	ft_hook_a(t_param *param, double buffer, int speed);
+void	ft_hook_d(t_param *param, double buffer, int speed);
+void	launch_window(t_param param);
 
 /*IMAGE*/
-void	colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
-// int		texture(mlx_t *mlx, int x, int y);
-void	printcub3d(void *param1);
+void		colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
+t_texture	*load_textures(t_data initial_data);
+void		printcub3d(void *param1);
 
 /* RAY CASTING */
 t_2d	coord_to_map(t_2d coord);
 t_2d	coord_to_map2(double x, double y);
-void	ray_casting(double ***h, double angle, char **map, t_2d player, int mapx, int mapy, int x);
+void	ray_casting(t_heights **h, double angle, t_param *param, int x);
 
 /*CALCULUS*/
-double	**calcul(t_2d player, char **map, int mapx, int mapy, double look, double inv_distance, double **h);
-void	draw_x(int x, int height, int clr, mlx_image_t	*img, mlx_t *mlx, t_2d text_pos, mlx_texture_t *texture);
+t_heights	*calcul(t_param *param, double look, t_heights *h);
+void	draw_x(int x, double height, t_param *param, t_2d text_pos);
 double	height(double wall_distance);
 t_2d	map_to_coord(int x, int y, int mode);
 double	wall_distance(t_2d player, t_2d wall);
@@ -205,8 +231,6 @@ double	wall_distance(t_2d player, t_2d wall);
 /* UTILS */
 double	ft_rad(double angle);
 double	ft_deg(double angle);
-
-void	draw_wall(mlx_image_t *img);
 
 /* PARSING */
 int			check_valid_map_name(char *str);

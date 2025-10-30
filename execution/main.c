@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/15 07:49:54 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 07:39:23 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,84 +73,75 @@ char	**ensure_valid_map(char *map_file, size_t *map_width, size_t *map_height)
 // h[3][xscreen] = y mur
 // h[4][xscreen] = horizontal ou vertical
 
-double	**alloc_h(void)
+t_heights	*alloc_h(void)
 {
-	double	**h;
-	int		i;
+	t_heights	*h;
 
-	h = malloc(sizeof(double **) * 6);
+	h = malloc(sizeof(t_heights) * WINDOWX);
 	if (h == NULL)
 	{
 		write(2, "malloc error\n", 13);
 		exit(EXIT_FAILURE);
 	}
-	i = 0;
-	while (i < 5)
-	{
-		h[i] = malloc(sizeof(double *) * WINDOWX);
-		if (h[i++] == NULL)
-		{
-			free_tab((void **)h);
-			write(2, "malloc error\n", 13);
-			exit(EXIT_FAILURE);
-		}
-	}
 	return (h);
+}
+
+t_data	parsing(void)
+{
+	t_data	initial_data;
+
+	initial_data.map = malloc(sizeof(char *) * 5);
+	initial_data.map[0] = ft_strdup("1111111");
+	initial_data.map[1] = ft_strdup("1010001");
+	initial_data.map[2] = ft_strdup("10000N1");
+	initial_data.map[3] = ft_strdup("1111111");
+	initial_data.map[4] = NULL;
+	initial_data.north = "./textures/pimpkin.png";
+	initial_data.south = "./textures/pimpkin.png";
+	initial_data.east = "./textures/pimpkin.png";
+	initial_data.west = "./textures/pimpkin.png";
+	initial_data.mapx = 4; // test
+	initial_data.mapy = 7; // test
+	// initial_data.floor = 0xffdabe93;
+	// initial_data.ceiling = 0xffabf8a3;
+	return (initial_data);
 }
 
 int	main(int argc, char **argv)
 {
-	size_t		map_width;
-	size_t		map_height;
+	t_data		initial_data;
 	t_param		param;
-	double		inv_distance;
-	double		**h;
+	t_heights	*h;
 
 	if (argc < 2)
 		exit_message(ERR_NO_FILE_PROVIDED);
-	param.map = ensure_valid_map(argv[1], &map_width, &map_height);
+	param.map = ensure_valid_map(argv[1], &param.mapx, &param.mapy);
 	print_map(param.map);
 	free_tab((void **)param.map);
 	//set_player(param.map, &param.player);
-
-	inv_distance = (2 * tan(OMEGA / 2)) / WINDOWX;
-	h = alloc_h();
-	param.map = malloc(sizeof(char *) * 5);
-	param.map[0] = ft_strdup("1111111");
-	param.map[1] = ft_strdup("1010001");
-	param.map[2] = ft_strdup("10000N1");
-	param.map[3] = ft_strdup("1111111");
-	param.map[4] = NULL;
+	initial_data = parsing();
+	param.map = initial_data.map;
+	param.textures = load_textures(initial_data);
+	if (param.textures == NULL)
+		return (1);
+	param.mapx = initial_data.mapx;
+	param.mapy = initial_data.mapy;
+	param.ceiling = 0xffdabe93;
+	// param.ceiling = *initial_data.ceiling;
+	param.floor = 0xffabf8a3;
+	// param.floor = *initial_data.floor;
+	param.player.angle = 180;
 	param.player.position = map_to_coord(2, 5, 0);
-	param.player.angle = 90;
-	param.inv_distance = inv_distance;
+	param.inv_distance = (2 * tan(OMEGA / 2)) / WINDOWX;
+	h = alloc_h();
+	if (h == NULL)
+	{
+		free(param.textures);
+		return (1);
+	}
 	param.h = h;
-	param.mlx = mlx_init(WINDOWX, WINDOWY, "cub3d", true);
-	if (param.mlx == NULL)
-	{
-		printf("Error\nmlx = NULL\n");
-		free_tab((void **) h);
-		exit(EXIT_FAILURE);
-	}
-	param.img = mlx_new_image(param.mlx, WINDOWX, WINDOWY);
-	if (param.img == NULL)
-	{
-		mlx_close_window(param.mlx);
-		printf("Error\nimg = NULL\n");
-		free_tab((void **) h);
-		exit(EXIT_FAILURE);
-	}
-	if (mlx_image_to_window(param.mlx, param.img, 0, 0) == -1)
-	{
-		mlx_close_window(param.mlx);
-		printf("Error\ndisplay image\n");
-		free_tab((void **) h);
-		exit(EXIT_FAILURE);
-	}
-	mlx_loop_hook(param.mlx, printcub3d, &param);
-	mlx_loop_hook(param.mlx, ft_hook_keys, &param);
-	mlx_loop(param.mlx);
-	mlx_close_window(param.mlx);
-	mlx_terminate(param.mlx);
-	free_tab((void **) h);
+	launch_window(param);
+	free(h);
+	free(param.textures);
+	free(initial_data.map); // test
 }

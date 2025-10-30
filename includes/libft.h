@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/14 17:08:14 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/13 07:41:23 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 07:29:55 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,7 @@ int			ft_atoi(const char *nptr);
 char		*ft_itoa(int n);
 double		ft_abs(double i);
 int			ft_bool(int n);
+double		ft_min(double n1, double n2);
 
 /* characters */
 int			ft_isalpha(int c);

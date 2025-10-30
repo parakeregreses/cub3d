@@ -7,15 +7,17 @@ SRCS = 	execution/draw_x.c\
 		execution/coord_to_map.c\
 		execution/calcul.c\
 		execution/ray_casting.c\
-		execution/texture.c\
 		execution/main.c\
 		execution/hooks.c\
+		execution/hook_moves.c\
 		execution/printcub3d.c\
 		parsing/error.c\
 		parsing/map_validation.c\
 		parsing/rule_validation.c\
 		parsing/rule_validation_utils.c\
 		parsing/token_utils.c\
+		execution/textures.c\
+		execution/launch_window.c\
 
 # SRCS = execution/texture.c 
 
@@ -42,7 +44,7 @@ CC = cc
 
 FLAGS = -Wall -Wextra -Werror -I$(INCLUDE)
 
-ADDFLAGS =  -ldl -lglfw -pthread -lm -DEBUG=1
+ADDFLAGS =  -ldl -lglfw -pthread -lm
 
 all : $(NAME)
 
