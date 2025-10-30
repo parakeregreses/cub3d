@@ -12,6 +12,7 @@ SRCS = 	execution/draw_x.c\
 		execution/hook_moves.c\
 		execution/printcub3d.c\
 		execution/launch_window.c\
+		execution/set_player.c\
 		parsing/error.c\
 		parsing/map_validation.c\
 		parsing/rule_validation.c\

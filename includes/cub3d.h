@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/30 09:57:58 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:29:03 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -226,12 +226,12 @@ double		height(double wall_distance);
 t_2d		map_to_coord(int x, int y, int mode);
 double		wall_distance(t_2d player, t_2d wall);
 
-
 /* UTILS */
 double		ft_rad(double angle);
 double		ft_deg(double angle);
 
 /* PARSING */
+void		set_player(char **map, t_player *player);
 int			check_valid_map_name(char *str);
 char		**check_valid_map(int fd, size_t *map_width, size_t *map_height);
 const char	*skip_space(const char *str);
