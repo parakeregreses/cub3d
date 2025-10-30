@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 11:04:44 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:31:09 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,48 +21,6 @@ static void	print_map(char **map)
 	{
 		ft_printf("%s\n", map[i]);
 		i++;
-	}
-}
-
-static int	is_player_char(char c)
-{
-	return (c == 'N' || c == 'S' || c == 'E' || c == 'W');
-}
-
-void	set_orientation(t_player *player, char player_char)
-{
-	if (player_char == 'N')
-		player->angle = 90;
-	else if (player_char == 'S')
-		player->angle = 270;
-	else if (player_char == 'E')
-		player->angle = 180;
-	else if (player_char == 'W')
-		player->angle = 0;
-}
-
-void	set_player(char **map, t_player *player)
-{
-	int	x;
-	int	y;
-
-	x = 0;
-	y = 0;
-	while (map[x])
-	{
-		y = 0;
-		while (map[x][y])
-		{
-			if (is_player_char(map[x][y]))
-			{
-				ft_printf("Found player at: %d, %d\n", x, y);
-				player->position = map_to_coord(x, y, 0);
-				set_orientation(player, map[x][y]);
-				map[x][y] = '0';
-			}
-			y++;
-		}
-		x++;
 	}
 }
 
@@ -81,13 +39,6 @@ static char	**init_map(char *map_file, t_param *param)
 	return (map);
 }
 
-// on cree un tableau de double h
-// h[0][xscreen] = angle pour lequel xscreen
-// h[1][xscreen] = hauteur percue du mur en xscreen
-// h[2][xscreen] = x mur
-// h[3][xscreen] = y mur
-// h[4][xscreen] = horizontal ou vertical
-
 t_heights	*alloc_h(void)
 {
 	t_heights	*h;
@@ -101,30 +52,8 @@ t_heights	*alloc_h(void)
 	return (h);
 }
 
-/* t_data	parsing(void)
-{
-	t_data	initial_data;
-
-	initial_data.map = malloc(sizeof(char *) * 5);
-	initial_data.map[0] = ft_strdup("1111111");
-	initial_data.map[1] = ft_strdup("1010001");
-	initial_data.map[2] = ft_strdup("10000N1");
-	initial_data.map[3] = ft_strdup("1111111");
-	initial_data.map[4] = NULL;
-	initial_data.north = "./textures/alien.png";
-	initial_data.south = "./textures/pimpkin.png";
-	initial_data.east = "./textures/pimpkin.png";
-	initial_data.west = "./textures/pimpkin.png";
-	initial_data.mapx = 4; // test
-	initial_data.mapy = 7; // test
-	// initial_data.floor = 0xffdabe93;
-	// initial_data.ceiling = 0xffabf8a3;
-	return (initial_data);
-} */
-
 int	main(int argc, char **argv)
 {
-	//t_data		initial_data;
 	t_param		param;
 	t_heights	*h;
 
@@ -133,7 +62,8 @@ int	main(int argc, char **argv)
 	param.map = init_map(argv[1], &param);
 	print_map(param.map);
 	printf("texture:%d\n", param.textures->s->width);
-	printf("player: %f, %f\n", param.player.position.x, param.player.position.y);
+	printf("player: %f, %f\n", param.player.position.x,
+		param.player.position.y);
 	printf("%zu %zu\n", param.mapx, param.mapy);
 	if (param.textures == NULL)
 		return (1);
