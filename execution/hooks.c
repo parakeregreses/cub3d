@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:29:36 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/27 22:35:43 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:37:09 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@ void	ft_hook_keys(void *param1)
 	int		turn_speed;
 
 	buffer = 100;
-	speed = 100;
-	turn_speed = 5;
+	speed = 50;
+	turn_speed = 2;
 	param = (t_param *) param1;
 	if (mlx_is_key_down(param->mlx, MLX_KEY_ESCAPE) == TRUE)
 		mlx_close_window(param->mlx);

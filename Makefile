@@ -19,6 +19,9 @@ SRCS = 	execution/draw_x.c\
 		parsing/rule_validation_utils.c\
 		parsing/token_utils.c\
 		parsing/load_elements.c\
+		parsing/parse_line.c\
+		parsing/process_line.c\
+		parsing/texture_payload.c\
 
 # SRCS = execution/texture.c 
 

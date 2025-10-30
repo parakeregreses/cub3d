@@ -6,23 +6,11 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 11:31:09 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/30 12:09:56 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
-static void	print_map(char **map)
-{
-	int	i;
-
-	i = 0;
-	while (map[i])
-	{
-		ft_printf("%s\n", map[i]);
-		i++;
-	}
-}
 
 static char	**init_map(char *map_file, t_param *param)
 {
@@ -52,6 +40,14 @@ t_heights	*alloc_h(void)
 	return (h);
 }
 
+void	delete_textures(t_texture *textures)
+{
+	mlx_delete_texture(textures->s);
+	mlx_delete_texture(textures->n);
+	mlx_delete_texture(textures->w);
+	mlx_delete_texture(textures->e);
+}
+
 int	main(int argc, char **argv)
 {
 	t_param		param;
@@ -60,11 +56,6 @@ int	main(int argc, char **argv)
 	if (argc < 2)
 		exit_message(ERR_NO_FILE_PROVIDED);
 	param.map = init_map(argv[1], &param);
-	print_map(param.map);
-	printf("texture:%d\n", param.textures->s->width);
-	printf("player: %f, %f\n", param.player.position.x,
-		param.player.position.y);
-	printf("%zu %zu\n", param.mapx, param.mapy);
 	if (param.textures == NULL)
 		return (1);
 	param.inv_distance = (2 * tan(OMEGA / 2)) / WINDOWX;
@@ -76,6 +67,7 @@ int	main(int argc, char **argv)
 	}
 	param.h = h;
 	launch_window(param);
+	delete_textures(param.textures);
 	free(h);
 	free(param.textures);
 	free_tab((void **)param.map);

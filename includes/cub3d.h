@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/30 11:29:03 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/30 12:00:56 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@
 
 // ============================ ASSETS ===============================
 
-# define WINDOWX 2280
-# define WINDOWY 1800
+# define WINDOWX 2000
+# define WINDOWY 1000
 # define VERTICAL 1
 # define HORIZONTAL 0
 
@@ -239,6 +239,10 @@ const char	*match_token(const char *line, const char *token);
 int			check_required_elements(const char *map_file);
 void		ensure_required(const int seen[], const struct s_rule rules[],
 				size_t rule_count, int fd);
+void		parse_lines(int fd, int seen[], struct s_rule rules[]);
+enum e_line_kind	process_line(char *line, int seen[],
+	const struct s_rule rules[], size_t rule_count);
+void		validate_texture_payload(const char *pay, enum e_error err, int fd);
 
 /* ERROR HANDLING */
 void		exit_message(enum e_error error);
