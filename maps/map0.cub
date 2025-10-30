@@ -1,7 +1,7 @@
-NO ./textures/barrel.png
-SO ./textures/pimpkin.png
-WE ./textures/pimpkin.png
-EA   ./textures/pimpkin.png
+NO ./textures/pimpkin.png
+SO ./textures/mossy.png
+WE ./textures/bluestone.png
+EA   ./textures/purplestone.png
 
 F 255,0,0
 C 225,30,25

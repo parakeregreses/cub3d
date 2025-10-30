@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 22:35:19 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/27 22:36:59 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/30 10:52:11 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	ft_hook_w(t_param *param, double buffer, int speed)
 	if (mlx_is_key_down(param->mlx, MLX_KEY_W) == TRUE)
 	{
 		x = -sin(ft_rad(param->player.angle)) * speed;
-		y = cos(ft_rad(param->player.angle)) * speed;
+		y = -cos(ft_rad(param->player.angle)) * speed;
 		if (x < 0)
 			bufferx = -bufferx;
 		if (y < 0)
@@ -63,7 +63,7 @@ void	ft_hook_s(t_param *param, double buffer, int speed)
 	if (mlx_is_key_down(param->mlx, MLX_KEY_S) == TRUE)
 	{
 		x = sin(ft_rad(param->player.angle)) * speed;
-		y = -cos(ft_rad(param->player.angle)) * speed;
+		y = cos(ft_rad(param->player.angle)) * speed;
 		if (x < 0)
 			bufferx = -bufferx;
 		if (y < 0)
@@ -89,7 +89,7 @@ void	ft_hook_a(t_param *param, double buffer, int speed)
 	if (mlx_is_key_down(param->mlx, MLX_KEY_A) == TRUE)
 	{
 		x = sin(ft_rad(90 - param->player.angle)) * speed;
-		y = cos(ft_rad(90 - param->player.angle)) * speed;
+		y = -cos(ft_rad(90 - param->player.angle)) * speed;
 		if (x < 0)
 			bufferx = -bufferx;
 		if (y < 0)
@@ -115,7 +115,7 @@ void	ft_hook_d(t_param *param, double buffer, int speed)
 	if (mlx_is_key_down(param->mlx, MLX_KEY_D) == TRUE)
 	{
 		x = -sin(ft_rad(90 - param->player.angle)) * speed;
-		y = -cos(ft_rad(90 - param->player.angle)) * speed;
+		y = cos(ft_rad(90 - param->player.angle)) * speed;
 		if (x < 0)
 			bufferx = -bufferx;
 		if (y < 0)

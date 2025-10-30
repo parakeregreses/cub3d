@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 10:31:27 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:04:44 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,11 +34,11 @@ void	set_orientation(t_player *player, char player_char)
 	if (player_char == 'N')
 		player->angle = 90;
 	else if (player_char == 'S')
-		player->angle = 0;
-	else if (player_char == 'E')
-		player->angle = 90;
-	else if (player_char == 'W')
 		player->angle = 270;
+	else if (player_char == 'E')
+		player->angle = 180;
+	else if (player_char == 'W')
+		player->angle = 0;
 }
 
 void	set_player(char **map, t_player *player)
