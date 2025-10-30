@@ -1,7 +1,7 @@
-NO ./textures/alien.png
-SO ./textures/mossy.png
-WE ./textures/bluestone.png
-EA   ./textures/purplestone.png
+NO ./textures/underwater1.png
+SO ./textures/underwater2.png
+WE ./textures/underwater3.png
+EA   ./textures/underwater4.png
 
 F 255,0,0
 C 0,0,    255
