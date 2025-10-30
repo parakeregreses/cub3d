@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   printcub3d.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:30:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 07:33:31 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:00:09 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,16 +17,16 @@ mlx_texture_t	*choice(double angle, t_texture *textures, int dir)
 	if (cos(angle) > 0)
 	{
 		if (dir == HORIZONTAL)
-			return (textures->s);
-		if (sin(angle) > 0)
 			return (textures->w);
-		return (textures->e);
+		if (sin(angle) > 0)
+			return (textures->n);
+		return (textures->s);
 	}
 	if (dir == HORIZONTAL)
-		return (textures->n);
+		return (textures->e);
 	if (sin(angle) > 0)
-		return (textures->w);
-	return (textures->e);
+		return (textures->n);
+	return (textures->s);
 }
 
 int	texture_x(int direction, t_heights h, double angle, double texture_width)
@@ -36,7 +36,7 @@ int	texture_x(int direction, t_heights h, double angle, double texture_width)
 	if (direction == VERTICAL)
 	{
 		x = (double)((int)h.y % (wall_size));
-		if (sin(h.angle + ft_rad(angle)) > 0)
+		if (sin(h.angle + ft_rad(angle)) < 0)
 			x = wall_size - x;
 		x = texture_width * x / (wall_size);
 	}

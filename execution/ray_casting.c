@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_casting.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:04:54 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 07:28:26 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 10:47:04 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@
 int	ft_y_sign(double angle)
 {
 	if (cos(angle) > 0)
-		return (1);
-	return (-1);
+		return (-1);
+	return (1);
 }
 
 int	ft_x_sign(double angle)

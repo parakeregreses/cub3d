@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   textures.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 20:22:17 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 10:23:17 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 10:40:23 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,7 @@ static int	load_color_token(char *line, const char *token, int *dst)
 	while (i < 3)
 	{
 		cursor = parse_rgb_component(cursor);
-		printf("cursor:%d\n", cursor);
+		printf("cursor:%s\n", cursor);
 		if (++i < 3)
 			cursor = skip_space(cursor + 1);
 	}
