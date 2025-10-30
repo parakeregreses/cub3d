@@ -19,6 +19,10 @@ SRCS = 	execution/draw_x.c\
 		parsing/rule_validation_utils.c\
 		parsing/token_utils.c\
 		parsing/load_elements.c\
+		parsing/load_elements_color.c\
+		parsing/map_validation_bfs.c\
+		parsing/map_validation_util.c\
+		parsing/map_validation_error.c\
 
 # SRCS = execution/texture.c 
 

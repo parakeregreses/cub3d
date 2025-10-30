@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/30 11:29:03 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:58:47 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -237,11 +237,22 @@ char		**check_valid_map(int fd, size_t *map_width, size_t *map_height);
 const char	*skip_space(const char *str);
 const char	*match_token(const char *line, const char *token);
 int			check_required_elements(const char *map_file);
+int			handle_color_line(char *line, t_param *param);
+void		trim_newline(char *payload);
+int			is_player_char(char c);
+int			is_walkable(char c);
+int			is_valid_map_char(char c);
+int			is_map_cell(char c);
+int			is_line_blank(const char *line);
+void		validate_map_connected(char **grid, size_t width, size_t height,
+				int fd);
 void		ensure_required(const int seen[], const struct s_rule rules[],
 				size_t rule_count, int fd);
 
 /* ERROR HANDLING */
 void		exit_message(enum e_error error);
 void		exit_message_with_fd(enum e_error error, int fd);
+void		abort_with_grid_error(char **grid, enum e_error error,
+				int fd);
 
 #endif

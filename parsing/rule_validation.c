@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:11:04 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/14 08:43:43 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:55:01 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,7 +115,7 @@ static void	validate_rgb_payload(const char *payload, enum e_error error,
 		exit_message_with_fd(error, fd);
 }
 
-static int	is_line_blank(const char *line)
+static int	is_line_blank_rule(const char *line)
 {
 	size_t	idx;
 
@@ -177,7 +177,7 @@ static enum e_line_kind	process_line(char *line, int seen[],
 		}
 		i++;
 	}
-	if (is_line_blank(line))
+	if (is_line_blank_rule(line))
 		return (LINE_KIND_BLANK);
 	if (looks_like_map_start(line))
 		return (LINE_KIND_MAP);
