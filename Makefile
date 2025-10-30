@@ -42,7 +42,7 @@ MAKELIB = make $(LIBDIR)
 
 CC = cc
 
-FLAGS = -Wall -Wextra -Werror -I$(INCLUDE)
+FLAGS = -Wall -Wextra -Werror -g -I$(INCLUDE)
 
 ADDFLAGS =  -ldl -lglfw -pthread -lm
 

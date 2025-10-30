@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/30 07:39:16 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 09:57:58 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,8 @@
 # define TOKEN_C  5
 # define TOKEN_COUNT 6
 
-# define MAP_MAX_WIDTH 50
-# define MAP_MAX_HEIGHT 50
+# define MAP_MAX_WIDTH 100
+# define MAP_MAX_HEIGHT 100
 
 // ====== ENUM ====== //
 
@@ -100,9 +100,8 @@ typedef struct s_data
 	char	*west;
 	int		*floor;
 	int		*ceiling;
-	char	**map;
-	size_t		mapx;
-	size_t		mapy;
+	size_t	mapx;
+	size_t	mapy;
 }				t_data;
 
 typedef struct s_list2d
@@ -146,8 +145,8 @@ typedef struct s_param
 	mlx_texture_t	*texture;
 	int				floor;
 	int				ceiling;
-	size_t				mapx;
-	size_t				mapy;
+	size_t			mapx;
+	size_t			mapy;
 }					t_param;
 
 typedef struct s_queue_node
@@ -203,44 +202,43 @@ typedef struct s_error_map
 }	t_error_map;
 
 /*DISPLAY*/
-void	ft_hook_keys(void *param);
-void	ft_hook_w(t_param *param, double buffer, int speed);
-void	ft_hook_s(t_param *param, double buffer, int speed);
-void	ft_hook_a(t_param *param, double buffer, int speed);
-void	ft_hook_d(t_param *param, double buffer, int speed);
-void	launch_window(t_param param);
+void		ft_hook_keys(void *param);
+void		ft_hook_w(t_param *param, double buffer, int speed);
+void		ft_hook_s(t_param *param, double buffer, int speed);
+void		ft_hook_a(t_param *param, double buffer, int speed);
+void		ft_hook_d(t_param *param, double buffer, int speed);
+void		launch_window(t_param param);
 
 /*IMAGE*/
 void		colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
-t_texture	*load_textures(t_data initial_data);
+t_texture	*load_elements(char *map_file, t_param *param);
 void		printcub3d(void *param1);
 
 /* RAY CASTING */
-t_2d	coord_to_map(t_2d coord);
-t_2d	coord_to_map2(double x, double y);
-void	ray_casting(t_heights **h, double angle, t_param *param, int x);
+t_2d		coord_to_map(t_2d coord);
+t_2d		coord_to_map2(double x, double y);
+void		ray_casting(t_heights **h, double angle, t_param *param, int x);
 
 /*CALCULUS*/
 t_heights	*calcul(t_param *param, double look, t_heights *h);
-void	draw_x(int x, double height, t_param *param, t_2d text_pos);
-double	height(double wall_distance);
-t_2d	map_to_coord(int x, int y, int mode);
-double	wall_distance(t_2d player, t_2d wall);
+void		draw_x(int x, double height, t_param *param, t_2d text_pos);
+double		height(double wall_distance);
+t_2d		map_to_coord(int x, int y, int mode);
+double		wall_distance(t_2d player, t_2d wall);
 
 
 /* UTILS */
-double	ft_rad(double angle);
-double	ft_deg(double angle);
+double		ft_rad(double angle);
+double		ft_deg(double angle);
 
 /* PARSING */
 int			check_valid_map_name(char *str);
 char		**check_valid_map(int fd, size_t *map_width, size_t *map_height);
-char		**ensure_valid_map(char *map_file, size_t *map_width, size_t *map_height);
 const char	*skip_space(const char *str);
 const char	*match_token(const char *line, const char *token);
 int			check_required_elements(const char *map_file);
 void		ensure_required(const int seen[], const struct s_rule rules[],
-			size_t rule_count, int fd);
+				size_t rule_count, int fd);
 
 /* ERROR HANDLING */
 void		exit_message(enum e_error error);
