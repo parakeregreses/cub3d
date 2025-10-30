@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   textures.c                                         :+:      :+:    :+:   */
+/*   load_elements.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 20:22:17 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 11:23:16 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:31:17 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,19 @@ static int	parse_rgb_component(char **cursor, int *value)
 	return (1);
 }
 
+static int	convert_to_rgb(char *cursor, const char *token, int *dst, int rgb[3])
+{
+	if (*cursor != '\0')
+		return (0);
+	if (*token == 'F')
+		*dst = rgb_to_hex((unsigned char)rgb[2], (unsigned char)rgb[1],
+				(unsigned char)rgb[0], 0xff);
+	else if (*token == 'C')
+		*dst = rgb_to_hex((unsigned char)rgb[2], (unsigned char)rgb[1],
+				(unsigned char)rgb[0], 0xff);
+	return (1);
+}
+
 static int	load_color_token(char *line, const char *token, int *dst)
 {
 	char	*cursor;
@@ -113,16 +126,7 @@ static int	load_color_token(char *line, const char *token, int *dst)
 			cursor++;
 		}
 	}
-	cursor = (char *)skip_space(cursor);
-	if (*cursor != '\0')
-		return (0);
-	if (*token == 'F')
-		*dst = rgb_to_hex((unsigned char)rgb[2], (unsigned char)rgb[1],
-				(unsigned char)rgb[0], 0xff);
-	else if (*token == 'C')
-		*dst = rgb_to_hex((unsigned char)rgb[2], (unsigned char)rgb[1],
-				(unsigned char)rgb[0], 0xff);
-	return (1);
+	return (convert_to_rgb(cursor, token, dst, rgb));
 }
 
 static int	handle_color_line(char *line, t_param *param)
