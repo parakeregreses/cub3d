@@ -13,7 +13,7 @@ SRCS = 	execution/draw_x.c\
 		execution/printcub3d.c\
 		execution/launch_window.c\
 		execution/set_player.c\
-		parsing/error.c\
+		parsing/error_message.c\
 		parsing/map_validation.c\
 		parsing/rule_validation.c\
 		parsing/rule_validation_utils.c\
@@ -26,6 +26,10 @@ SRCS = 	execution/draw_x.c\
 		parsing/parse_line.c\
 		parsing/process_line.c\
 		parsing/texture_payload.c\
+		parsing/map_validation_line.c\
+		parsing/map_validation_line_util.c\
+		parsing/map_grid_alloc.c\
+		parsing/map_grid_pad.c\
 
 # SRCS = execution/texture.c 
 

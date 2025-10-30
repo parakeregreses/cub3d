@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 11:44:12 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/30 11:58:17 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 14:11:27 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,8 @@ static int	parse_rgb_component(char **cursor, int *value)
 	return (1);
 }
 
-static int	convert_to_rgb(char *cursor, const char *token, int *dst, int rgb[3])
+static int	convert_to_rgb(char *cursor, const char *token, int *dst,
+	int rgb[3])
 {
 	if (*cursor != '\0')
 		return (0);

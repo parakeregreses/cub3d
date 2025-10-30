@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/30 13:50:49 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/10/30 14:10:00 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -252,6 +252,14 @@ void		parse_lines(int fd, int seen[], struct s_rule rules[]);
 enum e_line_kind	process_line(char *line, int seen[],
 	const struct s_rule rules[], size_t rule_count);
 void		validate_texture_payload(const char *pay, enum e_error err, int fd);
+char		**collect_map_lines(int fd);
+void		validate_line_characters(const char *line, int fd);
+void		trim_line_end(char *line);
+char		**alloc_grid_or_exit(char **lines, size_t height, int fd);
+void		fill_grid_rows(char **grid, char **lines,
+		const t_grid_params *params, int fd);
+size_t		get_max_width(char **lines);
+void		strip_uniform_leading_padding(char **lines);
 
 /* ERROR HANDLING */
 void		exit_message(enum e_error error);
