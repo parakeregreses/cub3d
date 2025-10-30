@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   textures.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 20:22:17 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 10:40:23 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:04:33 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,12 +67,12 @@ static int	handle_texture_line(char *line, t_texture *textures)
 	return (0);
 }
 
-static const char	*parse_rgb_component(const char *cursor)
+static int parse_rgb_component(char *cursor)
 {
 	int	value;
 	int	digits;
 
-	cursor = skip_space(cursor);
+	cursor = (char *)skip_space(cursor);
 	value = 0;
 	digits = 0;
 	while (cursor[digits] && ft_isdigit(cursor[digits]))
@@ -80,14 +80,16 @@ static const char	*parse_rgb_component(const char *cursor)
 		value = value * 10 + (cursor[digits] - '0');
 		digits++;
 	}
-	return (skip_space(cursor + digits));
+	*cursor = *(cursor + digits);
+	return (value);
 }
 
 static int	load_color_token(char *line, const char *token, int *dst)
 {
-	const char	*cursor;
-	char		*payload;
-	int			i;
+	char	*cursor;
+	char	*payload;
+	int		res;
+	int		i;
 
 	i = 0;
 	payload = (char *)match_token(line, token);
@@ -97,12 +99,15 @@ static int	load_color_token(char *line, const char *token, int *dst)
 	cursor = payload;
 	while (i < 3)
 	{
-		cursor = parse_rgb_component(cursor);
-		printf("cursor:%s\n", cursor);
-		if (++i < 3)
-			cursor = skip_space(cursor + 1);
+		res = parse_rgb_component(cursor);
+ 		if (++i < 3)
+			cursor = (char *)skip_space(cursor + 1);
+		printf("cursor:%d\n", res);
 	}
-	*dst = 0xffdabe93;
+	if (*token == 'F')
+		*dst = 0xffdabe93;
+	else if (*token == 'C')
+		*dst = 0xffabf8a3;
 	return (1);
 }
 
