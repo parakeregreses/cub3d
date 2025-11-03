@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:18:25 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 13:36:25 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/11/03 14:42:20 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ t_heights	*alloc_h(void)
 {
 	t_heights	*h;
 
-	h = malloc(sizeof(t_heights) * WINDOWX);
+	h = malloc(sizeof(t_heights) * (WINDOWX + 1));
 	if (h == NULL)
 	{
 		write(2, "malloc error\n", 13);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   draw_x.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 09:38:31 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/27 22:19:27 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/11/03 14:42:26 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,11 +55,9 @@ void	draw_x(int x, double height, t_param *param, t_2d text_pos)
 	int			y;
 	int			y0;
 	double		ratio;
-	double		ratio0;
 
 	y = 0;
 	ratio = (double) height / (param->texture->height);
-	ratio0 = ratio;
 	while (y < WINDOWY)
 	{
 		while (y < (WINDOWY - height) / 2)
