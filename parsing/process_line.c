@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 11:53:04 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 13:40:02 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/11/12 09:32:50 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,11 @@ enum e_line_kind	process_line(char *line, int seen[],
 		payload = match_token(line, rules[i].token);
 		if (payload)
 		{
+			if (seen[rules[i].index] > 0)
+			{
+				seen[rules[i].index]++;
+				ensure_required(seen, rules, rule_count, rules[i].fd);
+			}
 			rules[i].validator(payload, rules[i].error, rules[i].fd);
 			seen[rules[i].index]++;
 			return (LINE_KIND_TOKEN);

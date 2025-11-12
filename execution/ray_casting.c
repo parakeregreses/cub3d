@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_casting.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 15:04:54 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 10:47:04 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/11/12 09:52:21 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,21 +38,21 @@ t_2d	ray_casting_horizontal(double angle, t_param *param)
 
 	x_sign = ft_x_sign(angle);
 	y_sign = ft_y_sign(angle);
-	delta = ((int)(param->player.position.y)) % (wall_size);
+	delta = ((int)(param->player.position.y)) % (WALL_SIZE);
 	if (y_sign > 0)
-		delta = ((double)(wall_size)) - delta;
+		delta = ((double)(WALL_SIZE)) - delta;
 	ray.y = param->player.position.y + y_sign * delta;
 	ray.x = param->player.position.x + x_sign * ft_abs(tan(angle)) * delta;
-	while (0 <= ray.x && ray.x <= param->mapx * (wall_size)
-		&& 0 <= ray.y && ray.y <= param->mapy * (wall_size))
+	while (0 <= ray.x && ray.x <= param->mapx * (WALL_SIZE)
+		&& 0 <= ray.y && ray.y <= param->mapy * (WALL_SIZE))
 	{
 		map_coord = coord_to_map(ray);
 		if (y_sign < 0 && map_coord.y >= 1)
 			map_coord.y = map_coord.y - 1;
 		if (param->map[(int) map_coord.x][(int) map_coord.y] == '1')
 			return (ray);
-		ray.y = ray.y + y_sign * (wall_size);
-		ray.x = ray.x + x_sign * ft_abs(tan(angle)) * (wall_size);
+		ray.y = ray.y + y_sign * (WALL_SIZE);
+		ray.x = ray.x + x_sign * ft_abs(tan(angle)) * (WALL_SIZE);
 	}
 	return (ray);
 }
@@ -67,21 +67,21 @@ t_2d	ray_casting_vertical(double angle, t_param *param)
 
 	x_sign = ft_x_sign(angle);
 	y_sign = ft_y_sign(angle);
-	delta = ((int)(param->player.position.x)) % (wall_size);
+	delta = ((int)(param->player.position.x)) % (WALL_SIZE);
 	if (x_sign > 0)
-		delta = ((double)(wall_size)) - delta;
+		delta = ((double)(WALL_SIZE)) - delta;
 	ray.x = param->player.position.x + x_sign * delta;
 	ray.y = param->player.position.y + y_sign * delta / ft_abs(tan(angle));
-	while (0 <= ray.x && ray.x <= (param->mapx * (wall_size))
-		&& 0 <= ray.y && ray.y <= (param->mapy * (wall_size)))
+	while (0 <= ray.x && ray.x <= (param->mapx * (WALL_SIZE))
+		&& 0 <= ray.y && ray.y <= (param->mapy * (WALL_SIZE)))
 	{
 		map_coord = coord_to_map(ray);
 		if (x_sign < 0 && map_coord.x >= 1)
 			map_coord.x = map_coord.x - 1;
 		if (param->map[(int) map_coord.x][(int) map_coord.y] == '1')
 			return (ray);
-		ray.x = ray.x + x_sign * (wall_size);
-		ray.y = ray.y + y_sign * (wall_size) / ft_abs(tan(angle));
+		ray.x = ray.x + x_sign * (WALL_SIZE);
+		ray.y = ray.y + y_sign * (WALL_SIZE) / ft_abs(tan(angle));
 	}
 	return (ray);
 }

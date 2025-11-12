@@ -1,16 +1,14 @@
-C 0  ,  255,    0
+EA   ./textures/underwater4.png
+C 0  ,  0,255
+
+NO ./textures/underwater1.png
 
 SO ./textures/underwater2.png
 WE                           ./textures/underwater3.png
-EA   ./textures/underwater4.png
-
 F 255,0,0
-
-NO ./textures/barrel.png
 
 1111111111
 1000000011
 1010001111
 10000000N1
 1111111111
-

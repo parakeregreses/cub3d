@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   printcub3d.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 14:30:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 11:00:09 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/11/12 09:52:04 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,17 +35,17 @@ int	texture_x(int direction, t_heights h, double angle, double texture_width)
 
 	if (direction == VERTICAL)
 	{
-		x = (double)((int)h.y % (wall_size));
+		x = (double)((int)h.y % (WALL_SIZE));
 		if (sin(h.angle + ft_rad(angle)) < 0)
-			x = wall_size - x;
-		x = texture_width * x / (wall_size);
+			x = WALL_SIZE - x;
+		x = texture_width * x / (WALL_SIZE);
 	}
 	else
 	{
-		x = (double)((int)h.x % (wall_size));
+		x = (double)((int)h.x % (WALL_SIZE));
 		if (cos(h.angle + ft_rad(angle)) > 0)
-			x = wall_size - x;
-		x = texture_width * x / (wall_size);
+			x = WALL_SIZE - x;
+		x = texture_width * x / (WALL_SIZE);
 	}
 	if ((int) x < 0)
 		x = 0;

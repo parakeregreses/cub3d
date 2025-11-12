@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_line.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 11:47:45 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/30 11:55:52 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/11/12 09:34:05 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,10 @@ void	parse_lines(int fd, int seen[], struct s_rule rules[])
 			&& !enough_elements_seen(seen))
 		{
 			free(line);
-			exit_message_with_fd(ERR_ELEMENT_ORDER, fd);
+			if (kind == LINE_KIND_MAP)
+				exit_message_with_fd(ERR_MISSING_ELEMENT, fd);
+			else if (kind == LINE_KIND_UNKNOWN)
+				exit_message_with_fd(ERR_INVALID_CHAR_ELEM, fd);
 		}
 		free(line);
 		if (enough_elements_seen(seen))

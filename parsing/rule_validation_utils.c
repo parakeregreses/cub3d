@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 08:30:58 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/14 08:48:12 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/11/12 09:21:46 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,25 +45,6 @@ static int	has_error(const t_token_report *report)
 	return (0);
 }
 
-static void	print_token_list(const char *label, const char *tokens[],
-		size_t count)
-{
-	size_t	idx;
-
-	if (count == 0)
-		return ;
-	ft_putstr_fd((char *)label, 2);
-	idx = 0;
-	while (idx < count)
-	{
-		ft_putstr_fd((char *)tokens[idx], 2);
-		if (idx + 1 < count)
-			ft_putstr_fd(", ", 2);
-		idx++;
-	}
-	ft_putstr_fd("\n", 2);
-}
-
 void	ensure_required(const int seen[], const struct s_rule rules[],
 	size_t rule_count, int fd)
 {
@@ -75,10 +56,6 @@ void	ensure_required(const int seen[], const struct s_rule rules[],
 		return ;
 	if (fd > 2)
 		close(fd);
-	write(2, "Error\n", 6);
-	print_token_list("Missing element(s): ",
-		report.missing, report.missing_count);
-	print_token_list("Duplicate element(s): ",
-		report.duplicates, report.duplicate_count);
+	printf("Error\nInvalid elements definition\n");
 	exit(1);
 }

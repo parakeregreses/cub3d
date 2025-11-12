@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   error.c                                            :+:      :+:    :+:   */
+/*   error_message.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 12:10:00 by quclaque          #+#    #+#             */
-/*   Updated: 2025/10/14 10:36:15 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/11/12 09:34:52 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@ static const t_error_map	*get_error_table(void)
 	{ERR_TRAILING_CHAR, "Found blank lines or invalid characters after map"},
 	{ERR_MAX_WIDTH, "Map exceeds maximum width"},
 	{ERR_MAX_HEIGHT, "Map exceeds maximum height"},
-	{ERR_ELEMENT_ORDER, "Unkown character(s) found in elements definition"},
+	{ERR_MISSING_ELEMENT, "Missing element(s)"},
+	{ERR_INVALID_CHAR_ELEM, "Invalid character(s) in elements definition"},
 	};
 
 	return (errors);
@@ -47,7 +48,7 @@ static const char	*get_error_message(enum e_error error)
 
 	errors = get_error_table();
 	i = 0;
-	while (i < 20)
+	while (i < 21)
 	{
 		if (errors[i].code == error)
 			return (errors[i].message);

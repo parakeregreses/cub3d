@@ -6,13 +6,9 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:21:42 by liulm             #+#    #+#             */
-/*   Updated: 2025/10/30 14:10:00 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/11/12 10:01:37 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-
-
-
 
 #ifndef CUB3D_H
 # define CUB3D_H
@@ -38,8 +34,8 @@
 # define RIGHT 2
 # define FRONT 3
 
-# define wall_size WINDOWX/2
-# define OMEGA M_PI/2
+# define WALL_SIZE 1000 //WINDOWX/2
+# define OMEGA 1.57079632679489655800 //M_PI/2
 # ifndef M_PI
 #  define M_PI	3.14159265358979323846
 # endif
@@ -78,8 +74,9 @@ enum e_error
 	ERR_TRAILING_CHAR,
 	ERR_MAX_WIDTH,
 	ERR_MAX_HEIGHT,
-	ERR_ELEMENT_ORDER,
+	ERR_MISSING_ELEMENT,
 	ERR_COUNT,
+	ERR_INVALID_CHAR_ELEM,
 };
 
 enum e_line_kind
@@ -202,71 +199,75 @@ typedef struct s_error_map
 }	t_error_map;
 
 /*DISPLAY*/
-void		ft_hook_keys(void *param);
-void		ft_hook_w(t_param *param, double buffer, int speed);
-void		ft_hook_s(t_param *param, double buffer, int speed);
-void		ft_hook_a(t_param *param, double buffer, int speed);
-void		ft_hook_d(t_param *param, double buffer, int speed);
-void		launch_window(t_param param);
+void				ft_hook_keys(void *param);
+void				ft_hook_w(t_param *param, double buffer, int speed);
+void				ft_hook_s(t_param *param, double buffer, int speed);
+void				ft_hook_a(t_param *param, double buffer, int speed);
+void				ft_hook_d(t_param *param, double buffer, int speed);
+void				launch_window(t_param param);
 
 /*IMAGE*/
-void		colorpixel(mlx_image_t *img, int x, int y, unsigned int clr);
-t_texture	*load_elements(char *map_file, t_param *param);
-void		printcub3d(void *param1);
+void				colorpixel(mlx_image_t *img, int x, int y,
+						unsigned int clr);
+t_texture			*load_elements(char *map_file, t_param *param);
+void				printcub3d(void *param1);
 
 /* RAY CASTING */
-t_2d		coord_to_map(t_2d coord);
-t_2d		coord_to_map2(double x, double y);
-void		ray_casting(t_heights **h, double angle, t_param *param, int x);
+t_2d				coord_to_map(t_2d coord);
+t_2d				coord_to_map2(double x, double y);
+void				ray_casting(t_heights **h, double angle,
+						t_param *param, int x);
 
 /*CALCULUS*/
-t_heights	*calcul(t_param *param, double look, t_heights *h);
-void		draw_x(int x, double height, t_param *param, t_2d text_pos);
-double		height(double wall_distance);
-t_2d		map_to_coord(int x, int y, int mode);
-double		wall_distance(t_2d player, t_2d wall);
+t_heights			*calcul(t_param *param, double look, t_heights *h);
+void				draw_x(int x, double height, t_param *param, t_2d text_pos);
+double				height(double wall_distance);
+t_2d				map_to_coord(int x, int y, int mode);
+double				wall_distance(t_2d player, t_2d wall);
 
 /* UTILS */
-double		ft_rad(double angle);
-double		ft_deg(double angle);
+double				ft_rad(double angle);
+double				ft_deg(double angle);
 
 /* PARSING */
-void		set_player(char **map, t_player *player);
-int			check_valid_map_name(char *str);
-char		**check_valid_map(int fd, size_t *map_width, size_t *map_height);
-const char	*skip_space(const char *str);
-const char	*match_token(const char *line, const char *token);
-int			check_required_elements(const char *map_file);
-int			handle_color_line(char *line, t_param *param);
-void		trim_newline(char *payload);
-int			is_player_char(char c);
-int			is_walkable(char c);
-int			is_valid_map_char(char c);
-int			is_map_cell(char c);
-int			is_line_blank(const char *line);
-void		validate_map_connected(char **grid, size_t width, size_t height,
-				int fd);
-void		ensure_required(const int seen[], const struct s_rule rules[],
-				size_t rule_count, int fd);
-void		parse_lines(int fd, int seen[], struct s_rule rules[]);
+void				set_player(char **map, t_player *player);
+int					check_valid_map_name(char *str);
+char				**check_valid_map(int fd, size_t *map_width,
+						size_t *map_height);
+const char			*skip_space(const char *str);
+const char			*match_token(const char *line, const char *token);
+int					check_required_elements(const char *map_file);
+int					handle_color_line(char *line, t_param *param);
+void				trim_newline(char *payload);
+int					is_player_char(char c);
+int					is_walkable(char c);
+int					is_valid_map_char(char c);
+int					is_map_cell(char c);
+int					is_line_blank(const char *line);
+void				validate_map_connected(char **grid, size_t width,
+						size_t height, int fd);
+void				ensure_required(const int seen[],
+						const struct s_rule rules[], size_t rule_count, int fd);
+void				parse_lines(int fd, int seen[], struct s_rule rules[]);
 enum e_line_kind	process_line(char *line, int seen[],
-	const struct s_rule rules[], size_t rule_count);
-void		validate_texture_payload(const char *pay, enum e_error err, int fd);
-char		**collect_map_lines(int fd);
-void		validate_line_characters(const char *line, int fd);
-void		trim_line_end(char *line);
-char		**alloc_grid_or_exit(char **lines, size_t height, int fd);
-void		fill_grid_rows(char **grid, char **lines,
-		const t_grid_params *params, int fd);
-size_t		get_max_width(char **lines);
-void		strip_uniform_leading_padding(char **lines);
+						const struct s_rule rules[], size_t rule_count);
+void				validate_texture_payload(const char *pay,
+						enum e_error err, int fd);
+char				**collect_map_lines(int fd);
+void				validate_line_characters(const char *line, int fd);
+void				trim_line_end(char *line);
+char				**alloc_grid_or_exit(char **lines, size_t height, int fd);
+void				fill_grid_rows(char **grid, char **lines,
+						const t_grid_params *params, int fd);
+size_t				get_max_width(char **lines);
+void				strip_uniform_leading_padding(char **lines);
 
 /* ERROR HANDLING */
-void		exit_message(enum e_error error);
-void		exit_message_with_fd(enum e_error error, int fd);
-void		abort_with_grid_error(char **grid, enum e_error error,
-				int fd);
-void		exit_with_size_error(int fd, char ***lines, char **line,
-				enum e_error error);
+void				exit_message(enum e_error error);
+void				exit_message_with_fd(enum e_error error, int fd);
+void				abort_with_grid_error(char **grid, enum e_error error,
+						int fd);
+void				exit_with_size_error(int fd, char ***lines, char **line,
+						enum e_error error);
 
 #endif

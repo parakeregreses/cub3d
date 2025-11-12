@@ -14,5 +14,5 @@
 
 double	height(double wall_distance)
 {
-	return ((wall_size) * ((wall_size) / wall_distance));
+	return ((WALL_SIZE) * ((WALL_SIZE) / wall_distance));
 }

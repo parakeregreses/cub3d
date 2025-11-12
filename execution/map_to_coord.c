@@ -6,7 +6,7 @@
 /*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 10:32:58 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/09 09:27:44 by quclaque         ###   ########.fr       */
+/*   Updated: 2025/11/12 09:51:21 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ t_2d	map_to_coord(int x, int y, int mode)
 		return (map_to_coord_right(x, y));
 	if (mode == FRONT)
 		return (map_to_coord_front(x, y));
-	coord.x = (x + 0.5) * (wall_size);
-	coord.y = (y + 0.5) * (wall_size);
+	coord.x = (x + 0.5) * (WALL_SIZE);
+	coord.y = (y + 0.5) * (WALL_SIZE);
 	return (coord);
 }
 
@@ -39,8 +39,8 @@ t_2d	map_to_coord_left(int x, int y)
 {
 	t_2d	coord;
 
-	coord.x = (x + 1) * (wall_size);
-	coord.y = (y + 1) * (wall_size);
+	coord.x = (x + 1) * (WALL_SIZE);
+	coord.y = (y + 1) * (WALL_SIZE);
 	return (coord);
 }
 
@@ -49,8 +49,8 @@ t_2d	map_to_coord_front(int x, int y)
 {
 	t_2d	coord;
 
-	coord.x = x * (wall_size);
-	coord.y = (y + 1) * (wall_size);
+	coord.x = x * (WALL_SIZE);
+	coord.y = (y + 1) * (WALL_SIZE);
 	return (coord);
 }
 
@@ -59,7 +59,7 @@ t_2d	map_to_coord_right(int x, int y)
 {
 	t_2d	coord;
 
-	coord.x = x * (wall_size);
-	coord.y = y * (wall_size);
+	coord.x = x * (WALL_SIZE);
+	coord.y = y * (WALL_SIZE);
 	return (coord);
 }
