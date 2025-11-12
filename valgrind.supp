@@ -1,6 +1,0 @@
-{
-    ignore_mlx42_leaks
-    Memcheck:Leak
-    ...
-    obj:*/libmlx42.so*
-}
