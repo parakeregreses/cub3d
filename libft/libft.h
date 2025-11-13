@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
+/*   By: quclaque <quclaque@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/14 17:08:14 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/10/27 21:45:43 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/11/13 09:48:05 by quclaque         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ enum e_booleen
 /* numbers */
 int			ft_atoi(const char *nptr);
 char		*ft_itoa(int n);
-double			ft_abs(double i);
+double		ft_abs(double i);
 int			ft_bool(int bool);
 double		ft_min(double n1, double n2);
 
